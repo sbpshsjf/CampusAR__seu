@@ -28,6 +28,11 @@ def sha256(path):
     return digest.hexdigest()
 
 
+def matches_sha256(path, expected):
+    digest = sha256(path)
+    return digest == expected if isinstance(expected, str) else digest in expected
+
+
 def asset_issues(required_assets):
     issues = []
     for relative, expected in required_assets.items():
@@ -47,7 +52,7 @@ def model_issues(bundle):
     return [
         f"Missing or unexpected speech model file: {path.relative_to(PROJECT_ROOT)}"
         for name, digest in bundle["files"].items()
-        if not (path := base / name).is_file() or sha256(path) != digest
+        if not (path := base / name).is_file() or not matches_sha256(path, digest)
     ]
 
 
@@ -66,7 +71,7 @@ def stage_model(archive_path, bundle_name, required_files, staging_path):
             destination.parent.mkdir(parents=True, exist_ok=True)
             with archive.extractfile(member) as source, destination.open("wb") as target:
                 shutil.copyfileobj(source, target)
-            if sha256(destination) != required_files[filename]:
+            if not matches_sha256(destination, required_files[filename]):
                 raise ValueError(f"SHA-256 mismatch for {member.name}")
             staged_files.add(filename)
     return set(required_files) - staged_files
@@ -97,7 +102,7 @@ def install_model(bundle_name, bundle, archive_path, download, vocoder_path=None
                 shutil.copyfile(vocoder_path, staged_vocoder)
             else:
                 download_file(f"{RELEASES_URL}/vocoder-models/{VOCODER_NAME}", staged_vocoder)
-            if sha256(staged_vocoder) != bundle["files"][VOCODER_NAME]:
+            if not matches_sha256(staged_vocoder, bundle["files"][VOCODER_NAME]):
                 raise ValueError(f"SHA-256 mismatch for {VOCODER_NAME}")
             missing.remove(VOCODER_NAME)
         if missing:
