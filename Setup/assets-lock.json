@@ -1,0 +1,60 @@
+{
+  "unity_store": {
+    "Assets/JMO Assets/Cartoon FX Remaster/CFXR Assets/Graphics/cfxr fire circle blur.png": "5e0f8dcfc1b16c849ac880e3cd107176",
+    "Assets/JMO Assets/Cartoon FX Remaster/CFXR Assets/Graphics/cfxr magic star mesh.asset": "bd8a92b47db41f644ae7188f06a986a2",
+    "Assets/JMO Assets/Cartoon FX Remaster/CFXR Assets/Graphics/cfxr magic star.png": "081073d8f2209c949819e1e5872845b3",
+    "Assets/JMO Assets/Cartoon FX Remaster/CFXR Assets/Meshes/cfxr ring mesh.asset": "a78b06c58d03f5d4fbb74ba21020241e",
+    "Assets/JMO Assets/Cartoon FX Remaster/CFXR Assets/Shaders/CFXR Particle Procedural Ring.cfxrshader": "1581eccce46ba384596a1dce7936ab19",
+    "Assets/JMO Assets/Cartoon FX Remaster/CFXR Assets/Shaders/CFXR Particle Ubershader.cfxrshader": "1a29b4d27eb8b04479ef89c00dea533d",
+    "Assets/JMO Assets/Cartoon FX Remaster/CFXR Prefabs/Light/CFXR3 Hit Light B (Air).prefab": "bbf9e36a48d6c5648a13889afab076fd",
+    "Assets/Supercyan Character Pack Free Sample/Animations/common_people@backwards-run.FBX": "478fe807cc09b09448250cacc1ab8eb8",
+    "Assets/Supercyan Character Pack Free Sample/Animations/common_people@backwards-walk.FBX": "854ef493abe79464ca6e9795fb330040",
+    "Assets/Supercyan Character Pack Free Sample/Animations/common_people@idle.FBX": "10cbb0afa2a98564a983cdaf3c1b7551",
+    "Assets/Supercyan Character Pack Free Sample/Animations/common_people@jump-down.FBX": "e128858833d96dd46adee36a45c805cd",
+    "Assets/Supercyan Character Pack Free Sample/Animations/common_people@jump-float.FBX": "a61a057436c775f449fcb20e89101739",
+    "Assets/Supercyan Character Pack Free Sample/Animations/common_people@jump-up.FBX": "441579d7f72cae545a24352282ac90e0",
+    "Assets/Supercyan Character Pack Free Sample/Animations/common_people@pickup.FBX": "b3662f281ce0fd5449670a910110afc4",
+    "Assets/Supercyan Character Pack Free Sample/Animations/common_people@run.FBX": "587fb8efeff01634aa9ce8a5af77911a",
+    "Assets/Supercyan Character Pack Free Sample/Animations/common_people@t-pose.FBX": "f21c9d7ca4fb9aa4a89b30e4b43b35f4",
+    "Assets/Supercyan Character Pack Free Sample/Animations/common_people@victory.FBX": "d20a71ec97485e04c860a3e65243dc47",
+    "Assets/Supercyan Character Pack Free Sample/Animations/common_people@walk.FBX": "77d7842e2139f594bb31c3c63d1ad4b4",
+    "Assets/Supercyan Character Pack Free Sample/Animations/common_people@wave.FBX": "09f13c3460d45ed43862ef43c7ddedb1",
+    "Assets/Supercyan Character Pack Free Sample/AnimatorControllers/FreeAnimations.controller": "8b9a677f24793ba45bdc27a1dab7745e",
+    "Assets/Supercyan Character Pack Free Sample/Materials/High Quality/free_male_1_body.mat": "d88ee601ae3bb4d4a9385f5002f507cb",
+    "Assets/Supercyan Character Pack Free Sample/Materials/High Quality/free_male_1_head.mat": "1bb6e2b3ad66d664094ce58c0b0adb79",
+    "Assets/Supercyan Character Pack Free Sample/Models/common_people_male_1.FBX": "ce5762145e8637f40b72246b1ef29e97"
+  },
+  "models": {
+    "sherpa-onnx-paraformer-zh-small-2024-03-09": {
+      "destination": "Assets/StreamingAssets/SherpaOnnx/asr-models/sherpa-onnx-paraformer-zh-small-2024-03-09",
+      "files": {
+        "add-model-metadata.py": "4879dff01f9f01e56df2e8704acf558ac9efab577b002bdfcd2c45ec6120b85c",
+        "am.mvn": "29b3c740a2c0cfc6b308126d31d7f265fa2be74f3bb095cd2f143ea970896ae5",
+        "config.yaml": "ad17decfc358cbf3f65ee6a18e44258cc8ff81662bcffc6da4cd11a5e3a3a2de",
+        "generate-tokens.py": "02d4f19b87af55103ac714d020f9da5e5fb5e4a73a1adb1340382c5d7793e171",
+        "model.int8.onnx": "3ef6c19369b912f7caf3cef8e545c5ccd1a33d9d7ec792a46668dc41c4b229ec",
+        "README.md": "d6ae99ac487417428a0685f518a52395580d3d204da76b566a5eb20744d14a8d",
+        "test_wavs/0.wav": "668bf8df51a10027b84d5d8816a1ce11ae93545538dc05cfe2aa6811d399c250",
+        "test_wavs/1.wav": "30edbabea84ca4c076f5b43bb44495f436f6711319c32a200d3fc5c67c1fee1d",
+        "test_wavs/2-zh-en.wav": "eddf384a906bd6d905c9d9d652d614def1857608b88c2eee663ceeccbb31f7a3",
+        "test_wavs/3-sichuan.wav": "150b75ada9f5b4011018e961e56427e4af6849fcc69764321556586bc4790c49",
+        "test_wavs/4-tianjin.wav": "1127451bad4c45953a5b788ab4977170388e91454ef90fee55754c4587628782",
+        "test_wavs/5-henan.wav": "ed767dc9a89489888060c65bc246e702b2ab25e16977998be10edc459c9e4397",
+        "test_wavs/8k.wav": "0ed3bddacf0a23477d2b3c07ff9c24ad9c1fc3b31cdd47cb0773441e8e045cde",
+        "tokens.txt": "4b2d964e18b9cf139b473003b6698fb2ed9a2a5ec55b93daa677b28f578897aa"
+      }
+    },
+    "matcha-icefall-zh-baker": {
+      "destination": "Assets/StreamingAssets/SherpaOnnx/tts-models/matcha-icefall-zh-baker",
+      "files": {
+        "date.fst": "eb8aa079ae3cb81d8f4404992f39d61a0cb990947512b5b8d1e54d1f6980e718",
+        "lexicon.txt": "38b886d46aefa50da6322a64d72fd595d5f4fae1051adb160d647541b1e0a4a2",
+        "model-steps-3.onnx": "ff1cc7f7abdedc4eeec668a4a0dc2e72a0c314c5637d5fce885345b490bd08de",
+        "number.fst": "743f402181fcfebf76cc2f0546b71fa26476e626fbe4e460fb7b4c3a7a8bd5bd",
+        "phone.fst": "1ac2b6fa56b1442320c4de7db08353bab8963a2b57f365eebcdd3a2d3562f8d7",
+        "tokens.txt": "56209b2bf609d5ac1d66ede6dae7bf5254bd3f8aa24c4a6823713d5b884d87ba",
+        "vocos-22khz-univ.onnx": "0574a135aa1db2de6e181050db2ec528496cacd4a4701fc5d7faf9f9804c0081"
+      }
+    }
+  }
+}

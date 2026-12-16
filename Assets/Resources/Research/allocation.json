@@ -1,0 +1,14 @@
+{
+  "version": 3,
+  "seed": 0,
+  "groups": "ABC",
+  "codeWidth": 3,
+  "manualFrom": 904,
+  "generated": "public-demo",
+  "generator": "sample",
+  "entries": [
+    { "code": "P901", "condition": "A", "block": 1, "order": 1, "pilot": false },
+    { "code": "P902", "condition": "B", "block": 1, "order": 2, "pilot": false },
+    { "code": "P903", "condition": "C", "block": 1, "order": 3, "pilot": false }
+  ]
+}

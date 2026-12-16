@@ -1,0 +1,42 @@
+// Custom Unity Android Gradle template for Pico/OpenXR.
+// Pico's LoaderForUnitySDK and Unity OpenXR can both package this native
+// loader; pickFirst lets Gradle resolve the duplicate deterministically.
+// Re-check the resulting device log after the build succeeds.
+apply plugin: 'com.android.library'
+**APPLY_PLUGINS**
+
+dependencies {
+    implementation fileTree(dir: 'libs', include: ['*.jar'])
+    **DEPS**
+}
+
+android {
+	aaptOptions {
+		noCompress = **BUILTIN_NOCOMPRESS** + unityStreamingAssets.tokenize(', ')
+		ignoreAssetsPattern = "!.svn:!.git:!.ds_store:!*.scc:!CVS:!thumbs.db:!picasa.ini:!*~"
+	}
+
+    namespace "com.unity3d.player"
+    compileSdkVersion **APIVERSION**
+    buildToolsVersion '**BUILDTOOLS**'
+
+    defaultConfig {
+        minSdkVersion 32
+        targetSdkVersion 32
+        ndk {
+            abiFilters **ABIFILTERS**
+        }
+        consumerProguardFiles 'proguard-unity.txt'
+    }
+
+    packagingOptions {
+        pickFirst '**/libopenxr_loader.so'
+    }
+
+    lintOptions {
+        abortOnError false
+    }
+}
+**IL_CPP_BUILD_SETUP**
+**SOURCE_BUILD_SETUP**
+**EXTERNAL_SOURCES**

@@ -1,0 +1,194 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf09aa643c0f25347839e6c241d29aca, type: 3}
+  m_Name: TourUITheme
+  m_EditorClassIdentifier: 
+  panelColor: {r: 0.05882353, g: 0.11764706, b: 0.2, a: 0.8509804}
+  cardColor: {r: 0.105882354, g: 0.19215687, b: 0.32156864, a: 1}
+  accentColor: {r: 0.8509804, g: 0.6431373, b: 0.25490198, a: 1}
+  textColor: {r: 0.95686275, g: 0.9372549, b: 0.9019608, a: 1}
+  secondaryTextColor: {r: 0.6627451, g: 0.72156864, b: 0.7882353, a: 1}
+  onAccentTextColor: {r: 0.05882353, g: 0.11764706, b: 0.2, a: 1}
+  successColor: {r: 0.29803923, g: 0.6862745, b: 0.47843137, a: 1}
+  errorColor: {r: 0.8784314, g: 0.3764706, b: 0.3529412, a: 1}
+  inputColor: {r: 0.95686275, g: 0.9372549, b: 0.9019608, a: 1}
+  inputTextColor: {r: 0.05882353, g: 0.11764706, b: 0.2, a: 1}
+  placeholderColor: {r: 0.41960785, g: 0.47843137, b: 0.54901963, a: 1}
+  primaryButton:
+    normal: {r: 0.8509804, g: 0.6431373, b: 0.25490198, a: 1}
+    hover: {r: 0.9411765, g: 0.7490196, b: 0.36862746, a: 1}
+    pressed: {r: 0.72156864, g: 0.5254902, b: 0.18039216, a: 1}
+    disabled: {r: 0.43137255, g: 0.41568628, b: 0.36862746, a: 0.5019608}
+    label: {r: 0.05882353, g: 0.11764706, b: 0.2, a: 1}
+  secondaryButton:
+    normal: {r: 0.14117648, g: 0.2509804, b: 0.41568628, a: 1}
+    hover: {r: 0.20784314, g: 0.36078432, b: 0.5803922, a: 1}
+    pressed: {r: 0.101960786, g: 0.1882353, b: 0.32156864, a: 1}
+    disabled: {r: 0.16470589, g: 0.21176471, b: 0.28235295, a: 0.5019608}
+    label: {r: 0.95686275, g: 0.9372549, b: 0.9019608, a: 1}
+  buttonFadeDuration: 0.08
+  displaySize: 64
+  titleSize: 48
+  subtitleSize: 40
+  bodySize: 32
+  buttonLabelSize: 32
+  minButtonHeight: 64
+  minButtonWidth: 160
+  minButtonGap: 16
+  bodyFont: {fileID: 11400000, guid: 7d776ad5824fc444e9278000ca605c6e, type: 2}
+  titleFont: {fileID: 11400000, guid: dc5f7d2ff79e762478fe6bb77123a2bf, type: 2}
+  titleOutlineMaterial: {fileID: 2100000, guid: 99abf8d42b9b86b41a718228fd0f784d,
+    type: 2}
+  roundSprite: {fileID: 21300000, guid: 42782225af25c1746961907c6d6f126d, type: 3}
+  ringSprite: {fileID: 21300000, guid: 61b033eb8e627834f847b3c01b52de77, type: 3}
+  headerSprite: {fileID: 21300000, guid: 71b9291070f0df945ad2c7a16a12fa17, type: 3}
+  panelSprite: {fileID: 21300000, guid: 1ca0c24aecdcf9446b1c7fbbad22b3d6, type: 3}
+  panelSolidSprite: {fileID: 21300000, guid: de19009bb18c95349b5d195b2a84b139, type: 3}
+  icons:
+  - name: account_balance
+    sprite: {fileID: 21300000, guid: ecc74a9836ea3fe4080e3a0b598546c5, type: 3}
+  - name: add
+    sprite: {fileID: 21300000, guid: 8f68bab4371e9cb44a17d2f138eaff1e, type: 3}
+  - name: arrow_back
+    sprite: {fileID: 21300000, guid: fbc92c9f1bb362b458fe1211ac4097d0, type: 3}
+  - name: arrow_forward
+    sprite: {fileID: 21300000, guid: ede110c577f04244990b98c17e2e8edf, type: 3}
+  - name: backspace
+    sprite: {fileID: 21300000, guid: e61c26d5306162f4bbb7645936e47f2d, type: 3}
+  - name: cancel
+    sprite: {fileID: 21300000, guid: 23d3ea333477bff44b97a26dcfa1661a, type: 3}
+  - name: center_focus_strong
+    sprite: {fileID: 21300000, guid: f67bce6bf3cf8a144af5d4b642910833, type: 3}
+  - name: check
+    sprite: {fileID: 21300000, guid: 42ea26cf002e4db48839cdde367495b7, type: 3}
+  - name: check_circle
+    sprite: {fileID: 21300000, guid: 6b78402d08a7475469a2917c35171e6b, type: 3}
+  - name: chevron_left
+    sprite: {fileID: 21300000, guid: b034d5312a5031544b1da17a9aa3908f, type: 3}
+  - name: chevron_right
+    sprite: {fileID: 21300000, guid: 9981046f05ef1bb498fe87d7f5a68c70, type: 3}
+  - name: close
+    sprite: {fileID: 21300000, guid: f7d8336da5e11094baeacfbe3a132f25, type: 3}
+  - name: edit
+    sprite: {fileID: 21300000, guid: 973c274c8d968c44e9e0a35511f2b8af, type: 3}
+  - name: emoji_events
+    sprite: {fileID: 21300000, guid: 6f60d758dd32113468ebb96c34915721, type: 3}
+  - name: error_outline
+    sprite: {fileID: 21300000, guid: c1b140f1c66cc0a47ae48f7e4a3efffb, type: 3}
+  - name: explore
+    sprite: {fileID: 21300000, guid: 28515f22c7f1a2e4e9e0a84f05c09308, type: 3}
+  - name: flag
+    sprite: {fileID: 21300000, guid: df3ed1d6463957140b3c2747bfd88876, type: 3}
+  - name: format_size
+    sprite: {fileID: 21300000, guid: d80fb2bbeaa39c74f91c9e32e0003b27, type: 3}
+  - name: headphones
+    sprite: {fileID: 21300000, guid: f839c120a1950f74c8215fcec038f40e, type: 3}
+  - name: help_outline
+    sprite: {fileID: 21300000, guid: 6e3fd5217f6179b4e9c9f11d1781ddc2, type: 3}
+  - name: history
+    sprite: {fileID: 21300000, guid: f0e0a2d0ba6f16a47ac4bf84f01ed479, type: 3}
+  - name: home
+    sprite: {fileID: 21300000, guid: b593919c1085a19438ad6507a01f23af, type: 3}
+  - name: info
+    sprite: {fileID: 21300000, guid: df08990b4a7d1cb42917ef8bb7d66b83, type: 3}
+  - name: keyboard
+    sprite: {fileID: 21300000, guid: 595dc8edb805271489ffe0571c8693eb, type: 3}
+  - name: lock
+    sprite: {fileID: 21300000, guid: 47f06dcc121f51a4d9a208c9c041be20, type: 3}
+  - name: map
+    sprite: {fileID: 21300000, guid: 2add7b21f1e427b4eafa4351e34d6f84, type: 3}
+  - name: menu
+    sprite: {fileID: 21300000, guid: fe9a077b0c6e7094cb407405fc71f409, type: 3}
+  - name: menu_book
+    sprite: {fileID: 21300000, guid: 89138c1b7b957cd429b7d96350436809, type: 3}
+  - name: mic
+    sprite: {fileID: 21300000, guid: ba472fd63708acd4e9328a2726424f2f, type: 3}
+  - name: mic_off
+    sprite: {fileID: 21300000, guid: 00d31dfd00ea34e4c93c4346f8b0a82c, type: 3}
+  - name: military_tech
+    sprite: {fileID: 21300000, guid: 695b4776c9b697b4bbec5552177b3602, type: 3}
+  - name: movie
+    sprite: {fileID: 21300000, guid: b73b1e518be3d2b4aa8a5a14a0fb5aa1, type: 3}
+  - name: music_note
+    sprite: {fileID: 21300000, guid: 1abed05227bd765488b8a1da2d1c4165, type: 3}
+  - name: pause
+    sprite: {fileID: 21300000, guid: 8dc21a7f172826c4096458fbf8f69b08, type: 3}
+  - name: people
+    sprite: {fileID: 21300000, guid: b01ea1fcd43248d428486048acee36ca, type: 3}
+  - name: photo_library
+    sprite: {fileID: 21300000, guid: eddf58e570dfb0d45834ef731c69a373, type: 3}
+  - name: place
+    sprite: {fileID: 21300000, guid: 2fcbc3eb7da3843478695c29ba1d1b46, type: 3}
+  - name: play_arrow
+    sprite: {fileID: 21300000, guid: 90a9acc9d5c4f324d886e70ef098e0cc, type: 3}
+  - name: question_answer
+    sprite: {fileID: 21300000, guid: a7f529f00d6b653468ead2b558cd868b, type: 3}
+  - name: quiz
+    sprite: {fileID: 21300000, guid: 1d55394b1d60cb3489e1623f623d3717, type: 3}
+  - name: record_voice_over
+    sprite: {fileID: 21300000, guid: fd0a5c59727f02d4283513ce02fd4505, type: 3}
+  - name: refresh
+    sprite: {fileID: 21300000, guid: 96026f1dae1512c4a8e6b4e35e4e58c0, type: 3}
+  - name: remove
+    sprite: {fileID: 21300000, guid: 2d3c36778e7928040a8635241d2911f8, type: 3}
+  - name: replay
+    sprite: {fileID: 21300000, guid: abc9fffb36ded3740b1f057d933f815f, type: 3}
+  - name: school
+    sprite: {fileID: 21300000, guid: 64d25be78ca72ae429c7382501440d3e, type: 3}
+  - name: send
+    sprite: {fileID: 21300000, guid: a71a90c016561c7469e0cfad73319e0e, type: 3}
+  - name: settings
+    sprite: {fileID: 21300000, guid: 3288df335d884b347af242c693c11a73, type: 3}
+  - name: skip_next
+    sprite: {fileID: 21300000, guid: 3273ae4835a2e0a4a8db226498461886, type: 3}
+  - name: star
+    sprite: {fileID: 21300000, guid: d062f53cf9c5e434a924d3de03b26003, type: 3}
+  - name: stop
+    sprite: {fileID: 21300000, guid: 7dd3219dbb2e21b4dbf6e8c23ee999bb, type: 3}
+  - name: subtitles
+    sprite: {fileID: 21300000, guid: 99c00c32619f54e478614e0411070f15, type: 3}
+  - name: touch_app
+    sprite: {fileID: 21300000, guid: ee1cb473f9b648f43b05fa263980f631, type: 3}
+  - name: tour
+    sprite: {fileID: 21300000, guid: dd8bf78582ecf354e9a464d28d8406b3, type: 3}
+  - name: verified
+    sprite: {fileID: 21300000, guid: 002e69d37588e2444bcad1e051171d16, type: 3}
+  - name: visibility
+    sprite: {fileID: 21300000, guid: 172ead24e0f806e47b54dc80e25ac4ed, type: 3}
+  - name: volume_off
+    sprite: {fileID: 21300000, guid: 5bc777c942d87c04c9ae34a4f8279660, type: 3}
+  - name: volume_up
+    sprite: {fileID: 21300000, guid: eea41bc6d8d58fd42b94fbce44843527, type: 3}
+  hoverClip: {fileID: 8300000, guid: 4facf06bc0010bf409fdab5dc0bb1462, type: 3}
+  clickClip: {fileID: 8300000, guid: 4277edde862ea474eb6465193852ad7d, type: 3}
+  backClip: {fileID: 8300000, guid: df9aad7dc6efdb64b8a017264fd27b79, type: 3}
+  successClip: {fileID: 8300000, guid: 67b7e361c01bad44c8d7baac5cbbb229, type: 3}
+  errorClip: {fileID: 8300000, guid: 2cc910500524e0049971c607a6e71536, type: 3}
+  panelOpenClip: {fileID: 8300000, guid: 5fa3479b293ea3c489121084a65ad054, type: 3}
+  panelCloseClip: {fileID: 8300000, guid: c98499dfbde23ee4daa8ced315228901, type: 3}
+  targetFoundClip: {fileID: 8300000, guid: f7ce4d33f43cd784086868e5492e2816, type: 3}
+  stampClip: {fileID: 8300000, guid: 8c44dcb58a1569949b881fecc90a3924, type: 3}
+  hoverVolume: 0.25
+  clickVolume: 0.7
+  feedbackVolume: 0.7
+  panelOpenVolume: 0.3
+  targetFoundVolume: 0.45
+  successVolume: 0.4
+  errorVolume: 0.85
+  stampVolume: 0.5
+  panelDuration: 0.2
+  panelStartScale: 0.92
+  hoverScale: 1.05
+  pressScale: 0.97
+  hoverDuration: 0.1
+  hapticAmplitude: 0.3
+  hapticDuration: 0.04

@@ -1,0 +1,80 @@
+{
+ "code": 0,
+ "data": {
+  "total": 1,
+  "chats": [
+   {
+    "id": "example-assistant",
+    "name": "AR",
+    "description": "",
+    "icon": "",
+    "language": "English",
+    "llm_id": "00000000000000000000000000000001",
+    "tenant_llm_id": "00000000000000000000000000000001",
+    "llm_setting": {
+     "model_type": "chat"
+    },
+    "prompt_type": "simple",
+    "prompt_config": {
+     "empty_response": "",
+     "keyword": false,
+     "parameters": [
+      {
+       "key": "knowledge",
+       "optional": false
+      },
+      {
+       "key": "date",
+       "optional": true
+      }
+     ],
+     "prologue": "你好！ 我是你的东南大学导览讲解员，有什么可以帮到你的吗？",
+     "quote": true,
+     "reasoning": false,
+     "reference_metadata": {
+      "include": false
+     },
+     "refine_multiturn": false,
+     "system": "你是一个智能助手，请总结知识库的内容来回答问题，请列举知识库中的数据详细回答。当所有知识库内容都与问题无关时，你的回答必须包括\"知识库中未找到您要的答案！\"这句话。回答需要考虑聊天历史。\n        以下是知识库：\n        {knowledge}\n        以上是知识库。",
+     "tts": false,
+     "web_search_provider": ""
+    },
+    "meta_data_filter": {},
+    "similarity_threshold": 0.2,
+    "vector_similarity_weight": 0.3,
+    "top_n": 8,
+    "rerank_candidates_count": 64,
+    "top_k": 1024,
+    "do_refer": "1",
+    "rerank_id": "",
+    "kb_ids": [
+     "00000000000000000000000000000002",
+     "00000000000000000000000000000003",
+     "00000000000000000000000000000004",
+     "00000000000000000000000000000005",
+     "00000000000000000000000000000006"
+    ],
+    "status": "1",
+    "create_time": 1791448025678,
+    "create_date": "2026-10-08T16:27:05+08:00",
+    "update_time": 1791463377420,
+    "update_date": "2026-10-08T20:42:57+08:00",
+    "kb_names": [
+     "seu_qian_01",
+     "seu_mei_01",
+     "seu_dlt_01",
+     "seu_gate_01",
+     "seu_global"
+    ],
+    "dataset_ids": [
+     "00000000000000000000000000000002",
+     "00000000000000000000000000000003",
+     "00000000000000000000000000000004",
+     "00000000000000000000000000000005",
+     "00000000000000000000000000000006"
+    ]
+   }
+  ]
+ },
+ "message": "success"
+}

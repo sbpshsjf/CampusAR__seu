@@ -1,0 +1,9 @@
+{
+  "qaBackend": "ragflow",
+  "followupBackend": "ragflow",
+  "protocol": "ragflow",
+  "qaApiUrl": "https://ragflow.example.org",
+  "chatId": "YOUR_QA_ASSISTANT_ID",
+  "followupChatId": "YOUR_FOLLOWUP_ASSISTANT_ID",
+  "apiKey": "YOUR_RAGFLOW_API_KEY"
+}

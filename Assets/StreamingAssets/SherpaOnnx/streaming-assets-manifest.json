@@ -1,0 +1,45 @@
+{
+    "version": "24_214517680",
+    "totalSizeBytes": 214517680,
+    "files": [],
+    "shared": [
+        "SherpaOnnx/asr-settings.json",
+        "SherpaOnnx/online-asr-settings.json",
+        "SherpaOnnx/tts-settings.json"
+    ],
+    "profileGroups": [
+        {
+            "subdir": "asr-models/sherpa-onnx-paraformer-zh-small-2024-03-09",
+            "sizeBytes": 83407459,
+            "files": [
+                "SherpaOnnx/asr-models/sherpa-onnx-paraformer-zh-small-2024-03-09/add-model-metadata.py",
+                "SherpaOnnx/asr-models/sherpa-onnx-paraformer-zh-small-2024-03-09/am.mvn",
+                "SherpaOnnx/asr-models/sherpa-onnx-paraformer-zh-small-2024-03-09/config.yaml",
+                "SherpaOnnx/asr-models/sherpa-onnx-paraformer-zh-small-2024-03-09/generate-tokens.py",
+                "SherpaOnnx/asr-models/sherpa-onnx-paraformer-zh-small-2024-03-09/model.int8.onnx",
+                "SherpaOnnx/asr-models/sherpa-onnx-paraformer-zh-small-2024-03-09/README.md",
+                "SherpaOnnx/asr-models/sherpa-onnx-paraformer-zh-small-2024-03-09/test_wavs/0.wav",
+                "SherpaOnnx/asr-models/sherpa-onnx-paraformer-zh-small-2024-03-09/test_wavs/1.wav",
+                "SherpaOnnx/asr-models/sherpa-onnx-paraformer-zh-small-2024-03-09/test_wavs/2-zh-en.wav",
+                "SherpaOnnx/asr-models/sherpa-onnx-paraformer-zh-small-2024-03-09/test_wavs/3-sichuan.wav",
+                "SherpaOnnx/asr-models/sherpa-onnx-paraformer-zh-small-2024-03-09/test_wavs/4-tianjin.wav",
+                "SherpaOnnx/asr-models/sherpa-onnx-paraformer-zh-small-2024-03-09/test_wavs/5-henan.wav",
+                "SherpaOnnx/asr-models/sherpa-onnx-paraformer-zh-small-2024-03-09/test_wavs/8k.wav",
+                "SherpaOnnx/asr-models/sherpa-onnx-paraformer-zh-small-2024-03-09/tokens.txt"
+            ]
+        },
+        {
+            "subdir": "tts-models/matcha-icefall-zh-baker",
+            "sizeBytes": 131103774,
+            "files": [
+                "SherpaOnnx/tts-models/matcha-icefall-zh-baker/date.fst",
+                "SherpaOnnx/tts-models/matcha-icefall-zh-baker/lexicon.txt",
+                "SherpaOnnx/tts-models/matcha-icefall-zh-baker/model-steps-3.onnx",
+                "SherpaOnnx/tts-models/matcha-icefall-zh-baker/number.fst",
+                "SherpaOnnx/tts-models/matcha-icefall-zh-baker/phone.fst",
+                "SherpaOnnx/tts-models/matcha-icefall-zh-baker/tokens.txt",
+                "SherpaOnnx/tts-models/matcha-icefall-zh-baker/vocos-22khz-univ.onnx"
+            ]
+        }
+    ]
+}

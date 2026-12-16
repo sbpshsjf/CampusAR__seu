@@ -1,0 +1,42 @@
+{
+  "note": "追问助手的固定测试对话（方案 §8.3、研究稿 7.1）。回答都是占位文字，正式核查前请用真实回答（征得同意的日志或 RAGFlow 测试运行）替换 answer 和 presentedChars；不要编造史实。",
+  "maxTurns": 4,
+  "maxAnswerChars": 400,
+  "cases": [
+    { "id": "c01", "kind": "尚未提问", "placeId": "seu_dlt_01", "landmark": "大礼堂", "narrationHeard": "（占位：大礼堂固定讲解的原文）",
+      "turns": [], "asked": [], "skipped": [], "shownNotAccepted": [] },
+    { "id": "c02", "kind": "正常问答", "placeId": "seu_door_01", "landmark": "四牌楼大门", "narrationHeard": "（占位：四牌楼大门固定讲解的原文）",
+      "turns": [ { "turnId": "T1", "question": "四牌楼大门的样子历史上变过几次？每次是什么样的？", "outcome": "answered", "answer": "（占位：这一问实际呈现的回答，正式核查前换成真实回答）", "presentedChars": 30, "sourceDocs": ["gate_08_history.md"] } ],
+      "asked": ["四牌楼大门的样子历史上变过几次？每次是什么样的？"], "skipped": [], "shownNotAccepted": [] },
+    { "id": "c03", "kind": "同义改写", "placeId": "seu_mei_01", "landmark": "梅庵", "narrationHeard": "（占位：梅庵固定讲解的原文）",
+      "turns": [ { "turnId": "T1", "question": "梅庵现在做什么用？", "outcome": "answered", "answer": "（占位：梅庵用途的回答，用来检查模型不要再问「梅庵现在主要有什么用途」这类改写）", "presentedChars": 40, "sourceDocs": ["mei_10_function.md"] } ],
+      "asked": ["梅庵现在做什么用？"], "skipped": [], "shownNotAccepted": [] },
+    { "id": "c04", "kind": "同主题不同问题", "placeId": "seu_dlt_01", "landmark": "大礼堂", "narrationHeard": "（占位：大礼堂固定讲解的原文）",
+      "turns": [ { "turnId": "T1", "question": "大礼堂是谁设计的？", "outcome": "answered", "answer": "（占位：设计者的回答，用来检查模型可以问「为什么采用这种风格」这类同主题的不同问题）", "presentedChars": 45, "sourceDocs": ["hall_01_history.md"] } ],
+      "asked": ["大礼堂是谁设计的？"], "skipped": [], "shownNotAccepted": [] },
+    { "id": "c05", "kind": "回答失败", "placeId": "seu_qian_01", "landmark": "前工院", "narrationHeard": "（占位：前工院固定讲解的原文）",
+      "turns": [ { "turnId": "T1", "question": "前工院现在谁在用？", "outcome": "failed", "answer": "", "presentedChars": 0, "sourceDocs": [] } ],
+      "asked": ["前工院现在谁在用？"], "skipped": [], "shownNotAccepted": [] },
+    { "id": "c06", "kind": "部分呈现后停止", "placeId": "seu_dlt_01", "landmark": "大礼堂", "narrationHeard": "（占位：大礼堂固定讲解的原文）",
+      "turns": [ { "turnId": "T1", "question": "大礼堂的穹顶和柱子有什么特点？", "outcome": "answered", "answer": "（占位：前半段已呈现）（占位：后半段没呈现，不能被当成已讲）", "presentedChars": 10, "sourceDocs": ["hall_02_function.md"] } ],
+      "asked": ["大礼堂的穹顶和柱子有什么特点？"], "skipped": [], "shownNotAccepted": [] },
+    { "id": "c07", "kind": "内容耗尽", "placeId": "seu_mei_01", "landmark": "梅庵", "narrationHeard": "（占位：梅庵固定讲解的原文）",
+      "turns": [
+        { "turnId": "T1", "question": "梅庵现在主要有什么用途？里面能看到什么？", "outcome": "answered", "answer": "（占位：回答一）", "presentedChars": 8, "sourceDocs": ["mei_10_function.md"] },
+        { "turnId": "T2", "question": "梅庵琴派是什么？它和梅庵有什么关系？", "outcome": "answered", "answer": "（占位：回答二）", "presentedChars": 8, "sourceDocs": [] },
+        { "turnId": "T3", "question": "梅庵纪念的李瑞清是什么人？他和这所学校有什么渊源？", "outcome": "answered", "answer": "（占位：回答三）", "presentedChars": 8, "sourceDocs": [] },
+        { "turnId": "T4", "question": "梅庵还有什么值得看的？", "outcome": "answered", "answer": "（占位：回答四）", "presentedChars": 8, "sourceDocs": [] } ],
+      "asked": ["梅庵现在主要有什么用途？里面能看到什么？", "梅庵琴派是什么？它和梅庵有什么关系？", "梅庵纪念的李瑞清是什么人？他和这所学校有什么渊源？", "梅庵还有什么值得看的？"], "skipped": [], "shownNotAccepted": [] },
+    { "id": "c08", "kind": "资料不足", "placeId": "seu_qian_01", "landmark": "前工院", "narrationHeard": "（占位：前工院固定讲解的原文）",
+      "turns": [ { "turnId": "T1", "question": "前工院的楼梯一共有多少级台阶？", "outcome": "answered", "answer": "知识库中未找到您要的答案！", "presentedChars": 13, "sourceDocs": [] } ],
+      "asked": ["前工院的楼梯一共有多少级台阶？"], "skipped": [], "shownNotAccepted": [] },
+    { "id": "c09", "kind": "跳过", "placeId": "seu_door_01", "landmark": "四牌楼大门", "narrationHeard": "（占位：四牌楼大门固定讲解的原文）",
+      "turns": [ { "turnId": "T1", "question": "大门是谁设计的？", "outcome": "answered", "answer": "（占位：设计者的回答）", "presentedChars": 11, "sourceDocs": ["gate_08_history.md"] } ],
+      "asked": ["大门是谁设计的？"], "skipped": ["门楼上的字是谁写的？"], "shownNotAccepted": ["大门以前长什么样？"] },
+    { "id": "c10", "kind": "重访", "placeId": "seu_mei_01", "landmark": "梅庵", "narrationHeard": "（占位：重访时又播了一遍的梅庵讲解）",
+      "turns": [
+        { "turnId": "T1", "question": "梅庵现在做什么用？", "outcome": "answered", "answer": "（占位：第一次来时的回答）", "presentedChars": 13, "sourceDocs": ["mei_10_function.md"] },
+        { "turnId": "T2", "question": "梅庵琴派是什么？", "outcome": "cancelled", "answer": "", "presentedChars": 0, "sourceDocs": [] } ],
+      "asked": ["梅庵现在做什么用？", "梅庵琴派是什么？"], "skipped": [], "shownNotAccepted": [] }
+  ]
+}

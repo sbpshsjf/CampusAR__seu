@@ -1,0 +1,45 @@
+{
+  "configVersion": "0.2",
+  "contentVersion": "0.2-draft",
+  "contentStatus": "草稿·待审核",
+  "parameters": {
+    "starterDelaySeconds": 5, "cardTimeoutSeconds": 10, "panelCardTimeoutSeconds": 10, "followupMinDelaySeconds": 1,
+    "silentRoundSeconds": 10, "displayWaitSeconds": 0, "followupTimeoutSeconds": 30, "followupDialogTurns": 4,
+    "followupAnswerChars": 400, "historyTurns": 3, "historyAnswerChars": 300, "duplicateThreshold": 0.75,
+    "minQuestionChars": 4, "maxQuestionChars": 40, "followupMaxSwaps": 2
+  },
+  "categories": ["历史趣事", "文化", "建筑风格", "细节"],
+  "places": [
+    { "placeId": "seu_door_01", "name": "四牌楼大门", "docPrefixes": ["gate_"] },
+    { "placeId": "seu_qian_01", "name": "前工院", "docPrefixes": ["qian_"] },
+    { "placeId": "seu_dlt_01", "name": "大礼堂", "docPrefixes": ["hall_", "dlt_"] },
+    { "placeId": "seu_mei_01", "name": "梅庵", "docPrefixes": ["mei_"] }
+  ],
+  "starters": [
+    { "entryId": "door_form", "placeId": "seu_door_01", "category": "建筑风格", "question": "四牌楼大门的样子历史上变过几次？每次是什么样的？", "synonyms": ["大门以前长什么样？", "校门的外观改过几次？"], "evidence": "gate_08_history.md#e39057a467acf655", "review": "草稿·待审核", "version": "0.2" },
+    { "entryId": "door_words", "placeId": "seu_door_01", "category": "细节", "question": "四牌楼大门门楼上的「东南大学」四个字出自哪里？门楼上还刻过哪些校名？", "synonyms": ["门楼上的字是谁写的？", "大门上刻过哪些校名？"], "evidence": "gate_05_charcater.md", "review": "草稿·待审核", "version": "0.2" },
+    { "entryId": "door_architect", "placeId": "seu_door_01", "category": "历史趣事", "question": "设计四牌楼大门的杨廷宝是谁？他在四牌楼校区还设计或主持过哪些建筑？", "synonyms": ["大门是谁设计的？", "杨廷宝还设计过什么？"], "evidence": "讲解稿；待核", "review": "草稿·待审核", "version": "0.2" },
+    { "entryId": "dlt_dome", "placeId": "seu_dlt_01", "category": "建筑风格", "question": "大礼堂的铜质穹顶、爱奥尼柱和山花各有什么特点？", "synonyms": ["大礼堂的穹顶和柱子有什么特点？", "大礼堂外观有什么讲究？"], "evidence": "讲解稿；待核", "review": "草稿·待审核", "version": "0.2" },
+    { "entryId": "dlt_build", "placeId": "seu_dlt_01", "category": "历史趣事", "question": "大礼堂从设计、续建到加建，分别由谁负责？中间经历了什么？", "synonyms": ["大礼堂是谁设计建造的？", "大礼堂为什么经过几位建筑师？"], "evidence": "讲解稿；待核", "review": "草稿·待审核", "version": "0.2" },
+    { "entryId": "dlt_events", "placeId": "seu_dlt_01", "category": "文化", "question": "大礼堂建成以来举行过哪些重要的活动或典礼？", "synonyms": ["大礼堂里发生过哪些大事？", "大礼堂办过什么重要活动？"], "evidence": "资料不足；待核", "review": "草稿·待审核", "version": "0.2" },
+    { "entryId": "mei_today", "placeId": "seu_mei_01", "category": "细节", "question": "梅庵现在主要有什么用途？里面能看到什么？", "synonyms": ["梅庵现在做什么用？", "梅庵里面有什么可看的？"], "evidence": "mei_10_function.md#739c901a5aebfdb3", "review": "草稿·待审核", "version": "0.2" },
+    { "entryId": "mei_qin", "placeId": "seu_mei_01", "category": "文化", "question": "梅庵琴派是什么？它和梅庵有什么关系？", "synonyms": ["梅庵琴派是怎样的流派？", "梅庵和古琴有什么关系？"], "evidence": "讲解稿；待核", "review": "草稿·待审核", "version": "0.2" },
+    { "entryId": "mei_li", "placeId": "seu_mei_01", "category": "历史趣事", "question": "梅庵纪念的李瑞清是什么人？他和这所学校有什么渊源？", "synonyms": ["李瑞清是谁？", "梅庵为什么纪念李瑞清？"], "evidence": "讲解稿；待核", "review": "草稿·待审核", "version": "0.2" },
+    { "entryId": "qian_use", "placeId": "seu_qian_01", "category": "文化", "question": "现在前工院里主要是哪些院系在上课？「樱花教室」指的是什么？", "synonyms": ["前工院现在谁在用？", "樱花教室是什么？"], "evidence": "讲解稿；待核", "review": "草稿·待审核", "version": "0.2" },
+    { "entryId": "qian_name", "placeId": "seu_qian_01", "category": "历史趣事", "question": "「前工院」这个名字是怎么来的？「前」指的是什么？", "synonyms": ["前工院为什么叫这个名字？", "前工院的「前」是什么意思？"], "evidence": "资料不足；待核", "review": "草稿·待审核", "version": "0.2" },
+    { "entryId": "qian_rebuild", "placeId": "seu_qian_01", "category": "建筑风格", "question": "前工院 1987 年为什么拆除重建？新楼和原来的老楼有什么不同？", "synonyms": ["前工院为什么重建？", "新前工院和老楼有什么区别？"], "evidence": "讲解稿；待核", "review": "草稿·待审核", "version": "0.2" }
+  ],
+  "practice": {
+    "placeId": "practice",
+    "name": "练习点",
+    "qaLandmarkName": "东南大学",
+    "narrationText": "欢迎来到练习点。这是一段练习用的讲解。你听的时候，可以打开下方的「讲解」，试试暂停、继续和重播；也可以点顶部的「停止」，让讲解停下来。正式参观时，每到一个地点，都会先播放一段这样的介绍。",
+    "suggestedQuestion": "东南大学有哪些校区？",
+    "followupQuestion": "东南大学一共有多少个学院？",
+    "docPrefixes": ["global_", "seu_"],
+    "starters": [
+      { "entryId": "practice_campus", "placeId": "practice", "category": "学校概况", "question": "东南大学有哪些校区？", "synonyms": ["东南大学有几个校区？"], "evidence": "seu_global；待核", "review": "草稿·待审核", "version": "0.2" },
+      { "entryId": "practice_motto", "placeId": "practice", "category": "校园生活", "question": "东南大学的校训是什么？", "synonyms": ["东大的校训是什么？"], "evidence": "seu_global；待核", "review": "草稿·待审核", "version": "0.2" }
+    ]
+  }
+}

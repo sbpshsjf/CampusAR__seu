@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d4cc0169b75c104438407f1254ff29c2, type: 3}
+  m_Name: ExhibitCatalog
+  m_EditorClassIdentifier: 
+  entries:
+  - locationId: seu_door_01
+    title: "\u4E92\u52A8 \xB7 \u6821\u8BAD\u5370\u53F0"
+    caption: "\u4E1C\u5357\u5927\u5B66\u6821\u8BAD\uFF1A\u6B62\u4E8E\u81F3\u5584"
+    contentStatus: "\u8349\u7A3F\xB7\u5F85\u5BA1\u6838"
+    prefab: {fileID: 293240772210949859, guid: 284d7b6ff45c6a640aa20c654fa308cb, type: 3}
+  - locationId: seu_dlt_01
+    title: "\u4E92\u52A8 \xB7 \u6EF4\u6C34\u6D8C\u6CC9"
+    caption: "2002 \u5E74\u767E\u5E74\u6821\u5E86\u65F6\uFF0C\u5927\u793C\u5802\u524D\u589E\u5EFA\u6D8C\u6CC9\u6C60\uFF0C\u5BD3\u610F\u5E08\u751F\u5BF9\u7236\u6BCD\u3001\u6BCD\u6821\u548C\u793E\u4F1A\u4E4B\u6069\u5F53\u6D8C\u6CC9\u76F8\u62A5"
+    contentStatus: "\u8349\u7A3F\xB7\u5F85\u5BA1\u6838"
+    prefab: {fileID: 8851997424727257402, guid: 8b5164b01d8b4d54b83128b3204e60f0,
+      type: 3}
+  - locationId: seu_mei_01
+    title: "\u4E92\u52A8 \xB7 \u677E\u98CE\u7434\u97F5"
+    caption: "\u5357\u9AD8\u65F6\u671F\u738B\u71D5\u537F\u5728\u6885\u5EB5\u6559\u6388\u53E4\u7434\uFF0C\u6885\u5EB5\u7434\u6D3E\u7531\u6B64\u5F97\u540D\uFF1B\u8BD7\u53E5\u51FA\u81EA\u5218\u957F\u537F\u300A\u542C\u5F39\u7434\u300B"
+    contentStatus: "\u8349\u7A3F\xB7\u5F85\u5BA1\u6838"
+    prefab: {fileID: 4841955814294133120, guid: 5176807651746774e80bd153c0416386,
+      type: 3}
+  - locationId: seu_qian_01
+    title: "\u4E92\u52A8 \xB7 \u56FE\u7EB8\u6210\u5F62"
+    caption: "1929 \u5E74\u59CB\u5EFA\u4E3A\u4E24\u5C42\u6559\u5B66\u697C\uFF0C1957
+      \u5E74\u547D\u540D\u524D\u5DE5\u9662\uFF0C1987 \u5E74\u539F\u5730\u91CD\u5EFA"
+    contentStatus: "\u8349\u7A3F\xB7\u5F85\u5BA1\u6838"
+    prefab: {fileID: 4772232649801541962, guid: 180f85960ee57694fac9f9bc53c10302,
+      type: 3}

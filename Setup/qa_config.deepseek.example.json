@@ -1,0 +1,4 @@
+{
+  "qaBackend": "deepseek",
+  "deepseekApiKey": "YOUR_DEEPSEEK_API_KEY"
+}

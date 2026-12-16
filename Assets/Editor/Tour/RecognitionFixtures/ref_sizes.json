@@ -1,0 +1,66 @@
+{
+ "gate": [
+  640,
+  480
+ ],
+ "qiangongyuan": [
+  640,
+  428
+ ],
+ "qiangongyuan-side": [
+  640,
+  423
+ ],
+ "qiangongyuan-front": [
+  640,
+  423
+ ],
+ "meian": [
+  640,
+  480
+ ],
+ "meian-front": [
+  640,
+  464
+ ],
+ "meian-angle": [
+  640,
+  427
+ ],
+ "meian-close": [
+  640,
+  479
+ ],
+ "meian-old-front": [
+  500,
+  400
+ ],
+ "auditorium": [
+  480,
+  480
+ ],
+ "auditorium-axis": [
+  598,
+  411
+ ],
+ "auditorium-autumn": [
+  640,
+  410
+ ],
+ "auditorium-winter": [
+  640,
+  366
+ ],
+ "auditorium-pool": [
+  640,
+  426
+ ],
+ "auditorium-fountain-people": [
+  640,
+  480
+ ],
+ "auditorium-fountain-clear": [
+  640,
+  480
+ ]
+}

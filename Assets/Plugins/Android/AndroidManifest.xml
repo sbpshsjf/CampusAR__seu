@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+          xmlns:tools="http://schemas.android.com/tools">
+  <uses-feature android:name="android.hardware.vr.headtracking" android:required="true" />
+  <uses-feature android:name="android.hardware.vr.high_performance" android:required="true" />
+  <application>
+    <!-- Declare the VR app metadata for builds with the PICO XR loader. -->
+    <meta-data android:name="pvr.app.type" android:value="vr" />
+    <meta-data android:name="pvr.sdk.version" android:value="XR Platform_3.4.0" />
+    <!-- libPxrPlatform (UnityPluginLoad) reads these through GetIntMetaFromApplication.
+         use.pxr.sdk=1 selects the PXR_Loader path and registers the "PICO Display" and
+         "PICO Input" providers; when it is missing the plugin assumes the Unity OpenXR
+         plugin owns the session, PXR_Loader gets no display and no OpenXR instance exists.
+         color_Space must match PlayerSettings (1 = Linear). -->
+    <meta-data android:name="use.pxr.sdk" android:value="1" />
+    <meta-data android:name="color_Space" android:value="1" />
+    <activity
+        android:name="com.unity3d.player.UnityPlayerActivity"
+        android:screenOrientation="landscape"
+        android:hardwareAccelerated="true"
+        android:resizeableActivity="false"
+        tools:replace="android:screenOrientation,android:hardwareAccelerated,android:resizeableActivity" />
+  </application>
+</manifest>

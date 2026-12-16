@@ -1,0 +1,85 @@
+{
+ "id": "chatcmpl-test",
+ "object": "chat.completion",
+ "model": "model",
+ "choices": [
+  {
+   "index": 0,
+   "finish_reason": "stop",
+   "message": {
+    "role": "assistant",
+    "content": "<think>先找本站资料里没讲过的内容。{\"status\":\"none\"}</think>好的，下面是结果：\n```json\n{\"status\":\"ok\",\"question\":\"大礼堂的穹顶为什么用铜来做[ID:2]\",\"continues\":\"T1\",\"newPoints\":[\"穹顶材料的选择原因[ID:3]\"],\"sources\":[\"1\",\"ID:3\"]}\n```\n以上。",
+    "reference": [
+     {
+      "id": "c0a1b2c3d4e5f601",
+      "document_id": "d0",
+      "document_name": "hall_01_history.md",
+      "dataset_id": "ds_dlt",
+      "content": "（测试片段 0）",
+      "similarity": 0.61,
+      "positions": [
+       [
+        1,
+        1,
+        1,
+        1,
+        1
+       ]
+      ]
+     },
+     {
+      "id": "c1a1b2c3d4e5f602",
+      "document_id": "d1",
+      "document_name": "hall_02_function.md",
+      "dataset_id": "ds_dlt",
+      "content": "（测试片段 1）",
+      "similarity": 0.55,
+      "positions": [
+       [
+        1,
+        1,
+        1,
+        1,
+        1
+       ]
+      ]
+     },
+     {
+      "id": "c2a1b2c3d4e5f603",
+      "document_id": "d2",
+      "document_name": "mei_10_function.md",
+      "dataset_id": "ds_global",
+      "content": "（测试片段 2）",
+      "similarity": 0.31,
+      "positions": [
+       [
+        1,
+        1,
+        1,
+        1,
+        1
+       ]
+      ]
+     },
+     {
+      "id": "c3a1b2c3d4e5f604",
+      "document_id": "d3",
+      "document_name": "hall_03_dome.md",
+      "dataset_id": "ds_dlt",
+      "content": "（测试片段 3）",
+      "similarity": 0.52,
+      "positions": [
+       [
+        1,
+        1,
+        1,
+        1,
+        1
+       ]
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

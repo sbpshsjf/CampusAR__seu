@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<QCARConfig>
+  <Tracking>
+    <ImageTarget name="mei111" size="1.000000 0.562500" />
+    <ImageTarget name="qian111" size="1.000000 0.562500" />
+    <ImageTarget name="mei22" size="1.000000 0.749854" />
+    <ImageTarget name="mei11" size="1.000000 0.749854" />
+    <ImageTarget name="hall22" size="1.000000 0.749854" />
+    <ImageTarget name="hall11" size="1.000000 0.749854" />
+    <ImageTarget name="qian33" size="1.000000 0.750000" />
+    <ImageTarget name="qian22" size="1.000000 0.750000" />
+    <ImageTarget name="qian11" size="1.000000 0.750000" />
+    <ImageTarget name="door8" size="1.000000 0.750000" />
+    <ImageTarget name="qian2" size="1.000000 0.750000" />
+    <ImageTarget name="mei1" size="1.000000 1.333594" />
+    <ImageTarget name="qian1" size="1.000000 1.500000" />
+    <ImageTarget name="hall1" size="1.000000 0.666667" />
+    <ImageTarget name="Door2" size="1.000000 0.619169" />
+  </Tracking>
+</QCARConfig>
