@@ -1,20 +1,16 @@
 ![CampusAR · 影映东南](banner.jpg)
 
-[![Release](https://img.shields.io/github/v/release/sbpshsjf/CampusAR__seu?include_prereleases&sort=date)](https://github.com/sbpshsjf/CampusAR__seu/releases) [![Downloads](https://img.shields.io/github/downloads/sbpshsjf/CampusAR__seu/total)](https://github.com/sbpshsjf/CampusAR__seu/releases) [![Stars](https://img.shields.io/github/stars/sbpshsjf/CampusAR__seu)](https://github.com/sbpshsjf/CampusAR__seu/stargazers) [![Last commit](https://img.shields.io/github/last-commit/sbpshsjf/CampusAR__seu)](https://github.com/sbpshsjf/CampusAR__seu/commits/main/)
-
 <img src="logo.png" width="54" align="right" alt="叮东">
 
-**简体中文** · [English](README_EN.md) · [更新日志](CHANGELOG.md) · [开发路线图](#开发路线图)
+**简体中文** · [English](README_EN.md) · [更新日志](CHANGELOG.md)
 
-# 影映东南 · 东南大学四牌楼校园 AR 导览
+# 东南大学四牌楼校园 AR 导览
 
-戴上 PICO 4 Ultra Enterprise，跟着松鼠向导「叮东」走访四牌楼大门、大礼堂、梅庵和前工院。你可以在实景中查看路线、听地标讲解、转动建筑模型，也可以围绕眼前的建筑继续提问。
+戴上 PICO 4 Ultra Enterprise，跟松鼠叮东走访四牌楼大门、大礼堂、梅庵和前工院。沿途可以听讲解、转动建筑模型，也可以对着眼前的建筑提问。
 
-[**下载 PICO APK · v48b 预览版（399 MB）**](https://github.com/sbpshsjf/CampusAR__seu/releases/download/v48b-preview/CampusAR-v48b-PICO.apk) · [安装说明与 SHA-256](https://github.com/sbpshsjf/CampusAR__seu/releases/tag/v48b-preview)
+[**下载 APK**](https://github.com/sbpshsjf/CampusAR__seu/releases/download/v48b-preview/CampusAR-v48b-PICO.apk) · [安装说明](https://github.com/sbpshsjf/CampusAR__seu/releases/tag/v48b-preview) · v48b 预览版 · 399 MB
 
-> 首次体验建议断网并输入 `901`。预览包保留实验内网配置，联网前请先[配置自己的服务](#体验与问答配置)。新签名无法覆盖旧调试版，卸载前请备份实验数据。
-
-[实机截图](#头显里的校园) · [三种导览模式](#三种导览模式) · [系统架构](#系统架构) · [构建与安装 APK](#安装) · [配置在线问答](#体验与问答配置) · [查看导览脚本](Assets/Script/Tour)
+**第一次体验**建议断网启动，输入 `901`，手动选择地标收听讲解。联网前请先[配置自己的服务](#体验与问答配置)。
 
 ## 头显里的校园
 
@@ -25,27 +21,47 @@
 
 ### 在梅庵，向叮东提问
 
-听完讲解，还想知道梅庵和哪段校史有关？用手柄选中问题卡，叮东就会结合当前地点作答。点击下图可查看头显画面的原图。
+听完讲解，还想知道梅庵和哪段校史有关？用手柄选中问题卡，叮东就会结合当前地点作答。
 
 | 选择感兴趣的问题 | 查看叮东的回答 |
 | :--- | :--- |
 | [![梅庵前的叮东和推荐问题卡](docs/screenshots/meian-question.jpg)](docs/screenshots/meian-question.jpg) | [![叮东在梅庵前展示回答](docs/screenshots/meian-answer.jpg)](docs/screenshots/meian-answer.jpg) |
 
-**离线体验**可以手动选择地标并收听预录讲解。**在线体验**需要自行配置服务。自动识别会将相机画面发送到配置的视觉服务，问答功能会将问题发送到所选后端。
-
 ## 三种导览模式
 
-在同一个地标，听完讲解后，游客会想问什么？项目提供三种模式，用来研究自由提问和问题提示如何影响游客的探索行为。安装后，在实验开始页输入对应的演示编号即可选组。
+在开始页输入编号，选择体验方式。
 
 | 编号 | 模式 | 体验方式 |
 | --- | --- | --- |
-| `901` | A · 讲解 | 手动选择地标，收听预录讲解。首次离线体验推荐从这里开始。 |
+| `901` | A · 讲解 | 手动选择地标，收听预录讲解。 |
 | `902` | B · 自由提问 | 听完讲解后，用自己的话向叮东提问。 |
 | `903` | C · 问题提示 | 保留自由提问，也可以从问题卡开始，再根据回答选择 AI 推荐的追问。 |
 
-想体验上图中的梅庵问答？先[配置在线服务](#体验与问答配置)，再输入 `903`，选择梅庵并听完讲解。
+[研究工具与日志说明](ResearchTools/README.md)
 
-[研究工具与日志说明](ResearchTools/README.md)介绍了如何导出会话、区分练习与正式记录，以及分析各站停留时间、提问来源和问题卡的使用情况。
+## 体验与问答配置
+
+自动识别会把相机画面发送给视觉服务，问答会把问题发送给所选后端。
+
+<details>
+<summary>配置在线问答与识别</summary>
+
+- 演示编号见[三种导览模式](#三种导览模式)。从 `904` 开始可手动选组。部分模式的问答和自动识别需要在线服务。
+- 在工程目录之外把 [DeepSeek 示例](Setup/qa_config.deepseek.example.json) 或 [RAGFlow 示例](Setup/qa_config.ragflow.example.json) 保存为 `qa_config.json`，填写自有服务参数。开启自动图像识别时，请配置支持图像输入的兼容端点和模型。工程提供 Unity 端客户端，RAGFlow 由使用者自行部署。
+- 在 PICO 上启动应用一次后，将本地配置推到应用数据目录。退出并重新打开应用，让它重新读取配置。Unity 编辑器中可以通过 **SRTP → 问答 → 服务器地址…** 查看配置文件位置。
+
+  ```sh
+  adb push /path/to/qa_config.json /storage/emulated/0/Android/data/com.srtp.pico4/files/qa_config.json
+  ```
+
+- 使用 Vuforia 图像追踪时，在本地 Unity 工程的 Vuforia 配置里填入你自己的 App License Key。提交前清除实际 License Key 和问答配置。
+
+</details>
+
+## 开发者资料
+
+<details>
+<summary>系统架构与工程目录</summary>
 
 ## 系统架构
 
@@ -55,9 +71,23 @@ Unity 客户端根据识别结果或手动选择确定当前地标，播放对�
 
 图中蓝色箭头表示导览流程，橙色箭头表示问答流程。语音问题先转成文字，问题卡则直接提供文本。采用知识库检索时，系统从地标资料中查找相关内容，交给大语言模型生成回答，再通过语音合成播报。图中展示了云端语音方案，公开工程也支持本地 Sherpa-ONNX 语音模型。
 
-## 安装
+## 目录
 
-以下步骤从 Unity 工程构建 APK。准备好开发环境后，依次安装 SDK、恢复资源并在 PICO 头显上安装应用。
+| 路径 | 内容 |
+|---|---|
+| `Assets/Script/` | 导览、相机、识别、问答与 Unity 交互脚本 |
+| `Assets/Tour/` | 导览 UI、角色和地点资源 |
+| `Native/` | PICO 与 Vuforia 原生桥接源码 |
+| `Packages/`、`ProjectSettings/` | Unity 依赖和工程设置 |
+| `Setup/` | SDK 安装、资源校验与问答配置示例 |
+| `ResearchTools/` | 可选的研究数据生成与离线分析工具 |
+
+</details>
+
+<details>
+<summary>从 Unity 源码构建 APK</summary>
+
+## 安装
 
 1. 在 Unity Hub 安装 **Unity 2022.3.15f1c1**，同时安装 Android Build Support、Android SDK & NDK Tools、OpenJDK。安装 Git LFS 和 Python 3。
 
@@ -74,7 +104,7 @@ Unity 客户端根据识别结果或手动选择确定当前地标，播放对�
    python Setup/install-unity-sdks.py --pico "path/to/extracted-PICO-SDK" --vuforia "path/to/com.ptc.vuforia.engine-11.4.4.tgz"
    ```
 
-3. 下载离线中文语音识别与合成模型，脚本会校验版本和文件哈希。
+3. 下载离线中文语音识别与合成模型。
 
    ```sh
    python Setup/restore-assets.py --download-models --models-only
@@ -88,30 +118,10 @@ Unity 客户端根据识别结果或手动选择确定当前地标，播放对�
    adb install -r Builds/srtp_pico_xr_pxrloader_vst_alpha.apk
    ```
 
-## 体验与问答配置
+</details>
 
-- 演示编号见[三种导览模式](#三种导览模式)。从 `904` 开始可手动选组。部分模式的问答和自动识别需要在线服务。
-- 在工程目录之外把 [DeepSeek 示例](Setup/qa_config.deepseek.example.json) 或 [RAGFlow 示例](Setup/qa_config.ragflow.example.json) 保存为 `qa_config.json`，填写自有服务参数。开启自动图像识别时，请配置支持图像输入的兼容端点和模型。工程提供 Unity 端客户端，RAGFlow 由使用者自行部署。
-- 在 PICO 上启动应用一次后，将本地配置推到应用数据目录。退出并重新打开应用，让它重新读取配置。Unity 编辑器中可以通过 **SRTP → 问答 → 服务器地址…** 查看配置文件位置。
-
-  ```sh
-  adb push /path/to/qa_config.json /storage/emulated/0/Android/data/com.srtp.pico4/files/qa_config.json
-  ```
-
-- 使用 Vuforia 图像追踪时，在本地 Unity 工程的 Vuforia 配置里填入你自己的 App License Key。提交前清除实际 License Key 和问答配置。
-
-## 目录
-
-| 路径 | 内容 |
-|---|---|
-| `Assets/Script/` | 导览、相机、识别、问答与 Unity 交互脚本 |
-| `Assets/Tour/` | 导览 UI、角色和地点资源 |
-| `Native/` | PICO 与 Vuforia 原生桥接源码 |
-| `Packages/`、`ProjectSettings/` | Unity 依赖和工程设置 |
-| `Setup/` | SDK 安装、资源校验与问答配置示例 |
-| `ResearchTools/` | 可选的研究数据生成与离线分析工具 |
-
-第三方组件适用各自的许可。仓库保留随组件提供的许可文件，SDK、受许可限制的 Asset Store 素材和语音模型按上面的步骤取得。Matcha 中文语音合成模型使用 Baker 数据集训练，上游标注该数据集限非商业使用。 [Sherpa-ONNX 语音合成模型](https://github.com/k2-fsa/sherpa-onnx/releases/tag/tts-models)
+<details>
+<summary>开发路线图</summary>
 
 ## 开发路线图
 
@@ -121,3 +131,7 @@ Unity 客户端根据识别结果或手动选择确定当前地标，播放对�
 - [ ] **四站演示**　录制从地图选站到向叮东追问的完整实机流程，补上大礼堂的体验画面。
 - [ ] **研究复现**　提供不含参与者信息的合成会话样例，演示从日志导出到分析的步骤。
 - [ ] **自动检查**　在提交时检查文档链接、配置示例和 Unity 资源引用。
+
+</details>
+
+第三方组件适用各自的许可。仓库保留随组件提供的许可文件，SDK、受许可限制的 Asset Store 素材和语音模型按上面的步骤取得。Matcha 中文语音合成模型使用 Baker 数据集训练，上游标注该数据集限非商业使用。 [Sherpa-ONNX 语音合成模型](https://github.com/k2-fsa/sherpa-onnx/releases/tag/tts-models)
