@@ -1,12 +1,18 @@
+![CampusAR · 影映东南](banner.jpg)
+
+[![Release](https://img.shields.io/github/v/release/sbpshsjf/CampusAR__seu?include_prereleases&sort=date)](https://github.com/sbpshsjf/CampusAR__seu/releases) [![Downloads](https://img.shields.io/github/downloads/sbpshsjf/CampusAR__seu/total)](https://github.com/sbpshsjf/CampusAR__seu/releases) [![Stars](https://img.shields.io/github/stars/sbpshsjf/CampusAR__seu)](https://github.com/sbpshsjf/CampusAR__seu/stargazers) [![Last commit](https://img.shields.io/github/last-commit/sbpshsjf/CampusAR__seu)](https://github.com/sbpshsjf/CampusAR__seu/commits/main/)
+
+<img src="logo.png" width="54" align="right" alt="叮东">
+
+**简体中文** · [English](README_EN.md) · [更新日志](CHANGELOG.md) · [开发路线图](#开发路线图)
+
 # 影映东南 · 东南大学四牌楼校园 AR 导览
+
+戴上 PICO 4 Ultra Enterprise，跟着松鼠向导「叮东」走访四牌楼大门、大礼堂、梅庵和前工院。你可以在实景中查看路线、听地标讲解、转动建筑模型，也可以围绕眼前的建筑继续提问。
 
 [**下载 PICO APK · v48b 预览版（399 MB）**](https://github.com/sbpshsjf/CampusAR__seu/releases/download/v48b-preview/CampusAR-v48b-PICO.apk) · [安装说明与 SHA-256](https://github.com/sbpshsjf/CampusAR__seu/releases/tag/v48b-preview)
 
 > 首次体验建议断网并输入 `901`。预览包保留实验内网配置，联网前请先[配置自己的服务](#体验与问答配置)。新签名无法覆盖旧调试版，卸载前请备份实验数据。
-
-![Unity 2022.3.15f1c1](https://img.shields.io/badge/Unity-2022.3.15f1c1-24292f?logo=unity) ![PICO 4 Ultra Enterprise](https://img.shields.io/badge/PICO-4_Ultra_Enterprise-006b62) [![Android APK 构建指南](https://img.shields.io/badge/Android-APK_Build-246b43?logo=android&logoColor=white)](#安装)
-
-戴上 PICO 4 Ultra Enterprise，跟着松鼠向导「叮东」走访四牌楼大门、大礼堂、梅庵和前工院。你可以在实景中查看路线、听地标讲解、转动建筑模型，也可以围绕眼前的建筑继续提问。
 
 [实机截图](#头显里的校园) · [三种导览模式](#三种导览模式) · [系统架构](#系统架构) · [构建与安装 APK](#安装) · [配置在线问答](#体验与问答配置) · [查看导览脚本](Assets/Script/Tour)
 
@@ -106,3 +112,12 @@ Unity 客户端根据识别结果或手动选择确定当前地标，播放对�
 | `ResearchTools/` | 可选的研究数据生成与离线分析工具 |
 
 第三方组件适用各自的许可。仓库保留随组件提供的许可文件，SDK、受许可限制的 Asset Store 素材和语音模型按上面的步骤取得。Matcha 中文语音合成模型使用 Baker 数据集训练，上游标注该数据集限非商业使用。 [Sherpa-ONNX 语音合成模型](https://github.com/k2-fsa/sherpa-onnx/releases/tag/tts-models)
+
+## 开发路线图
+
+以下是拟议方向，具体范围和时间待定。已发布的内容见[更新日志](CHANGELOG.md)。
+
+- [ ] **公开体验包**　清空实验服务默认值，核对素材分发权限，在独立头显上验证安装、离线讲解和在线问答。
+- [ ] **四站演示**　录制从地图选站到向叮东追问的完整实机流程，补上大礼堂的体验画面。
+- [ ] **研究复现**　提供不含参与者信息的合成会话样例，演示从日志导出到分析的步骤。
+- [ ] **自动检查**　在提交时检查文档链接、配置示例和 Unity 资源引用。
