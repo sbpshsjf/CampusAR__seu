@@ -1,61 +1,70 @@
 <div align="center">
 
-# CampusAR · 影映东南
+# CampusAR
 
 **Progressive Landmark Exploration with LLM-Driven AR Guides**
 
-东南大学 · 四牌楼校区 · SRTP 项目组
+影映东南 · Southeast University, Sipailou Campus
 
-[![Project Page](https://img.shields.io/badge/Project%20Page-155346?style=for-the-badge)](https://sbpshsjf.github.io/CampusAR__seu/) [![3D Demo](https://img.shields.io/badge/3D%20Demo-296193?style=for-the-badge)](https://sbpshsjf.github.io/CampusAR__seu/#model) [![Study Tools](https://img.shields.io/badge/Study%20Tools-554D89?style=for-the-badge)](ResearchTools/README.md) [![PICO APK](https://img.shields.io/badge/PICO%20APK-974B31?style=for-the-badge)](https://github.com/sbpshsjf/CampusAR__seu/releases/download/v48b-preview/CampusAR-v48b-PICO.apk)
+[![Project Page](https://img.shields.io/badge/Project%20Page-16466E?style=for-the-badge)](https://sbpshsjf.github.io/CampusAR__seu/?lang=en) [![3D Demo](https://img.shields.io/badge/3D%20Demo-296193?style=for-the-badge)](https://sbpshsjf.github.io/CampusAR__seu/?lang=en#model) [![PICO APK](https://img.shields.io/badge/PICO%20APK-B34D16?style=for-the-badge)](https://github.com/sbpshsjf/CampusAR__seu/releases/download/v48b-preview/CampusAR-v48b-PICO.apk) [![Study Tools](https://img.shields.io/badge/Study%20Tools-16466E?style=for-the-badge)](ResearchTools/README.md)
 
-[项目简介](#项目简介) · [系统架构](#系统架构) · [渐进式探索](#渐进式探索) · [快速开始](#快速开始) · [研究工具](#研究工具)
+[📖 Introduction](#introduction) · [⚙️ System Overview](#system-overview) · [🎮 System in Action](#system-in-action) · [🚀 Getting Started](#getting-started)
 
-简体中文 · [English](README_EN.md)
+English · [简体中文](README_ZH.md)
 
 </div>
 
-## 项目简介
+## Introduction
 
-在梅庵听完讲解，游客还想了解什么？CampusAR 让游客戴上 PICO 头显，在东南大学四牌楼校区的四处地标浏览图文、听取讲解，并向松鼠向导「叮东」提问。每到一站，游客都可以自己决定探索到什么程度。
-
-## 系统架构
-
-Unity 根据自动识别或手动选择的地标加载导览内容。大语言模型在回答问题时也会参考当前地标。启用检索增强生成（RAG）后，模型还会参考从地标资料中检索到的相关段落。
-
-```mermaid
-flowchart LR
-  L[当前地标] --> M[讲解与图文]
-  L --> Q[地标问答]
-  U[语音或问题卡] --> Q
-  K[可选知识库检索] -.-> Q
-  Q --> G[向导回答]
-```
-
-[完整架构图](docs/screenshots/architecture.png) · [Unity 客户端](Assets/Script/Tour) · [追问模块](Assets/Script/Tour/Research/FollowupClient.cs)
-
-## 渐进式探索
-
-以梅庵为例，游客可以从讲解中选一个感兴趣的话题，直接说出问题，也可以从问题卡开始。听完叮东的回答后，游客可以沿着提示继续追问、换个话题，或前往下一站。
+Pre-recorded tours introduce the history of a place but leave little room for questions that arise on site. **CampusAR** is an augmented reality tour system for PICO headsets. It combines landmark recognition, multimedia exhibits and an LLM-driven virtual guide named Dingdong so visitors can move from listening to asking their own questions.
 
 <p align="center">
-  <a href="docs/screenshots/meian-question.jpg"><img src="docs/screenshots/meian-question.jpg" alt="梅庵的起始问题卡" width="48%"></a>
-  <a href="docs/screenshots/meian-answer.jpg"><img src="docs/screenshots/meian-answer.jpg" alt="叮东回答地标问题" width="48%"></a>
+  <a href="docs/screenshots/guide-side.jpg"><img src="docs/screenshots/guide-side.jpg" alt="Side view of the headset and controllers" width="48%"></a>
+  <a href="docs/screenshots/guide-front.jpg"><img src="docs/screenshots/guide-front.jpg" alt="Front view of the headset on campus" width="48%"></a>
   <br>
-  <em>图 1　梅庵实机画面。左图为起始问题卡，右图为选中问题后的回答。</em>
+  <em>On campus at Sipailou with a headset and two handheld controllers.</em>
 </p>
 
-## 快速开始
+## System Overview
 
-**网页体验**　打开[四站互动地图](https://sbpshsjf.github.io/CampusAR__seu/#tour)对比地标今昔，或在[前工院模型](https://sbpshsjf.github.io/CampusAR__seu/#model)中切换原楼与现楼。
+The current landmark determines which media the Unity client displays and provides context for dialogue. Visitors can speak or select a question card. With retrieval-augmented generation (RAG) enabled, the guide draws on landmark records and recent dialogue at that stop to answer.
 
-**头显体验**　下载[PICO APK](https://github.com/sbpshsjf/CampusAR__seu/releases/download/v48b-preview/CampusAR-v48b-PICO.apk)（[v48b 预览版](https://github.com/sbpshsjf/CampusAR__seu/releases/tag/v48b-preview)，399 MB）。首次使用 PICO 4 Ultra Enterprise 时，建议断网启动，输入 `901` 手动选站。体验图 1 的交互前，请先[配置在线服务](#体验与问答配置)，再输入 `903` 并选择梅庵。
+<p align="center">
+  <a href="docs/screenshots/architecture.png"><img src="docs/screenshots/architecture.png" width="100%" alt="Landmark recognition, guide interaction, retrieval and speech services"></a>
+  <br>
+  <em>Figure 1. Blue traces the tour on the headset. Orange follows a question from input to spoken response.</em>
+</p>
+
+## System in Action
+
+Visitors can check the route at the campus gate and inspect a 3D model at the Engineering Building. At Mei’an, they can choose a question, hear the guide’s response and decide whether to ask a follow-up or move on.
+
+<table>
+  <tr>
+    <td align="center" width="50%"><a href="docs/screenshots/gate-route.jpg"><img src="docs/screenshots/gate-route.jpg" alt="Route at the campus gate" width="100%"></a><br><sub><b>(a)</b> Route at the campus gate</sub></td>
+    <td align="center" width="50%"><a href="docs/screenshots/engineering-model.jpg"><img src="docs/screenshots/engineering-model.jpg" alt="Engineering Building in 3D" width="100%"></a><br><sub><b>(b)</b> Engineering Building in 3D</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><a href="docs/screenshots/meian-question.jpg"><img src="docs/screenshots/meian-question.jpg" alt="Question cards at Mei’an" width="100%"></a><br><sub><b>(c)</b> Question cards at Mei’an</sub></td>
+    <td align="center" width="50%"><a href="docs/screenshots/meian-answer.jpg"><img src="docs/screenshots/meian-answer.jpg" alt="Dingdong’s response" width="100%"></a><br><sub><b>(d)</b> Dingdong’s response</sub></td>
+  </tr>
+</table>
+<p align="center"><em>Figure 2. In-headset views on PICO. Select any panel for the full image.</em></p>
+
+## Getting Started
+
+**Web demo**　Explore the [four-stop map](https://sbpshsjf.github.io/CampusAR__seu/?lang=en#tour) or compare two generations of the [Engineering Building in 3D](https://sbpshsjf.github.io/CampusAR__seu/?lang=en#model).
+
+**Headset demo**　Download the [PICO APK](https://github.com/sbpshsjf/CampusAR__seu/releases/download/v48b-preview/CampusAR-v48b-PICO.apk) ([v48b preview](https://github.com/sbpshsjf/CampusAR__seu/releases/tag/v48b-preview), 399 MB) for PICO 4 Ultra Enterprise. Start offline with `901` and choose a stop. To try Figure 2, configure online services below, enter `903` and select Mei’an.
+
+The preview includes an internal service address. Automatic recognition sends camera images to your vision service. Questions go to the selected backend.
 
 <details>
-<summary>如何安装到 PICO 头显？</summary>
+<summary>Install on a PICO headset</summary>
 
-如果已安装旧调试版，请先备份数据再卸载。预览版无法直接覆盖旧调试版。
+If you have an older debug build, back up your data before uninstalling it. The preview cannot replace it directly.
 
-开启头显的 USB 调试，连接已安装 ADB 的电脑，在安装包所在目录运行以下命令。
+Enable USB debugging, connect the headset to a computer with ADB installed and run this command from the download folder.
 
 ```sh
 adb install CampusAR-v48b-PICO.apk
@@ -64,39 +73,25 @@ adb install CampusAR-v48b-PICO.apk
 </details>
 
 <details>
-<summary>更多实机画面 · 四牌楼大门与前工院</summary>
+<summary>Configure online services</summary>
 
-<p align="center">
-  <a href="docs/screenshots/gate-route.jpg"><img src="docs/screenshots/gate-route.jpg" alt="校门路线图" width="48%"></a>
-  <a href="docs/screenshots/engineering-model.jpg"><img src="docs/screenshots/engineering-model.jpg" alt="前工院建筑模型" width="48%"></a>
-</p>
+Use `901` for narration, `902` for open Q&A or `903` for Q&A with prompts.
 
-</details>
+1. Copy the [DeepSeek](Setup/qa_config.deepseek.example.json) or [RAGFlow](Setup/qa_config.ragflow.example.json) example outside the repository as `qa_config.json`. Supply your own service settings. RAGFlow requires a separate deployment. Automatic recognition needs an endpoint and model that accept images.
+2. Launch the app once, push the file to the headset, then restart the app. In Unity, use **SRTP → 问答 → 服务器地址…** to locate the editor configuration.
 
-### 体验与问答配置
+   ```sh
+   adb push /path/to/qa_config.json /storage/emulated/0/Android/data/com.srtp.pico4/files/qa_config.json
+   ```
 
-预览版保留了实验内网配置。自动识别会把相机画面发送给视觉服务，问答会把问题发送给所选后端。
-
-<details>
-<summary>配置在线问答与识别</summary>
-
-- `901` 仅讲解，`902` 开放自由问答，`903` 增加问题卡与追问提示。从 `904` 开始可手动选组。
-- 在工程目录之外把 [DeepSeek 示例](Setup/qa_config.deepseek.example.json) 或 [RAGFlow 示例](Setup/qa_config.ragflow.example.json) 保存为 `qa_config.json`，填写自有服务参数。开启自动图像识别时，请配置支持图像输入的兼容端点和模型。工程提供 Unity 端客户端，RAGFlow 由使用者自行部署。
-- 在 PICO 上启动应用一次后，将本地配置推到应用数据目录。退出并重新打开应用，让它重新读取配置。Unity 编辑器中可以通过 **SRTP → 问答 → 服务器地址…** 查看配置文件位置。
-
-  ```sh
-  adb push /path/to/qa_config.json /storage/emulated/0/Android/data/com.srtp.pico4/files/qa_config.json
-  ```
-
-- 使用 Vuforia 图像追踪时，在本地 Unity 工程的 Vuforia 配置里填入你自己的 App License Key。提交前清除实际 License Key 和问答配置。
+3. For Vuforia image tracking, set your own App License Key locally. Keep keys and live service settings out of commits.
 
 </details>
 
 <details>
-<summary>从 Unity 源码构建 APK</summary>
+<summary>Build from source</summary>
 
-
-1. 在 Unity Hub 安装 **Unity 2022.3.15f1c1**，同时安装 Android Build Support、Android SDK & NDK Tools、OpenJDK。安装 Git LFS 和 Python 3。
+1. Install **Unity 2022.3.15f1c1** through Unity Hub with Android Build Support, SDK & NDK Tools and OpenJDK. Install Git LFS and Python 3.
 
    ```sh
    git lfs install
@@ -105,21 +100,21 @@ adb install CampusAR-v48b-PICO.apk
    git lfs pull
    ```
 
-2. 解压 **PICO Unity Integration SDK 3.4.0**，取得根目录含 `package.json` 的完整 SDK。另备好 **Vuforia Engine 11.4.4** 的 Unity UPM 压缩包 `com.ptc.vuforia.engine-11.4.4.tgz`。[PICO SDK 3.4.0](https://github.com/Pico-Developer/PICO-Unity-Integration-SDK/releases/tag/release_3.4.0) · [Vuforia SDK](https://developer.vuforia.com/downloads/sdk)
+2. Extract the [PICO Unity Integration SDK 3.4.0](https://github.com/Pico-Developer/PICO-Unity-Integration-SDK/releases/tag/release_3.4.0). Point the script to the folder containing its `package.json`. Obtain the [Vuforia Engine 11.4.4 Unity UPM archive](https://developer.vuforia.com/downloads/sdk).
 
    ```sh
    python Setup/install-unity-sdks.py --pico "path/to/extracted-PICO-SDK" --vuforia "path/to/com.ptc.vuforia.engine-11.4.4.tgz"
    ```
 
-3. 下载离线中文语音识别与合成模型。
+3. Download and verify the local Chinese speech models.
 
    ```sh
    python Setup/restore-assets.py --download-models --models-only
    ```
 
-4. 用 Unity Hub 打开工程根目录。在 Unity 的 **Window → Package Manager → My Assets** 中导入下面两个免费的 Asset Store 素材包，保留默认路径。在命令行回到工程根目录，运行 `python Setup/restore-assets.py` 校验素材及 Unity GUID。 [Cartoon FX Remaster Free](https://assetstore.unity.com/packages/vfx/particles/cartoon-fx-remaster-free-109565) · [Supercyan Character Pack Free Sample](https://assetstore.unity.com/packages/3d/characters/humanoids/character-pack-free-sample-79870)
+4. Open the project root in Unity Hub. Under **Window → Package Manager → My Assets**, import [Cartoon FX Remaster Free](https://assetstore.unity.com/packages/vfx/particles/cartoon-fx-remaster-free-109565) and [Supercyan Character Pack Free Sample](https://assetstore.unity.com/packages/3d/characters/humanoids/character-pack-free-sample-79870) at their default paths. Run `python Setup/restore-assets.py` from the project root to verify assets and GUIDs.
 
-5. 打开 `Assets/srtp.unity`。使用 **File → Build Settings** 切换到 Android，然后选择 **SRTP → Build Pico Android APK**。生成的 APK 位于 `Builds/`。在开启 USB 调试的 PICO 头显上可以用 ADB 安装。
+5. Open `Assets/srtp.unity`, switch to Android under **File → Build Settings**, then choose **SRTP → Build Pico Android APK**. Enable USB debugging on the headset. Install your local build with the following command.
 
    ```sh
    adb install -r Builds/srtp_pico_xr_pxrloader_vst_alpha.apk
@@ -128,34 +123,34 @@ adb install CampusAR-v48b-PICO.apk
 </details>
 
 <details>
-<summary>工程目录</summary>
+<summary>Repository guide</summary>
 
-| 路径 | 内容 |
-|---|---|
-| `Assets/Script/` | 导览、相机、识别、问答与 Unity 交互脚本 |
-| `Assets/Tour/` | 导览 UI、角色和地点资源 |
-| `Native/` | PICO 与 Vuforia 原生桥接源码 |
-| `Packages/`、`ProjectSettings/` | Unity 依赖和工程设置 |
-| `Setup/` | SDK 安装、资源校验与问答配置示例 |
-| `ResearchTools/` | 可选的研究数据生成与离线分析工具 |
+| Path | Contents |
+| --- | --- |
+| [Assets/Script](Assets/Script) | Tour logic, camera, recognition, Q&A and interaction |
+| [Assets/Tour](Assets/Tour) | Interface, characters and landmarks |
+| [Native](Native) | PICO and Vuforia bridges |
+| [Packages](Packages) and [ProjectSettings](ProjectSettings) | Dependencies and Unity settings |
+| [Setup](Setup) | SDK installation, asset checks and sample configurations |
+| [ResearchTools](ResearchTools) | Optional study utilities and offline analysis |
 
 </details>
 
 <details>
-<summary>第三方许可</summary>
+<summary>Third-party licenses</summary>
 
-第三方组件适用各自的许可。仓库保留随组件提供的许可文件，SDK、受许可限制的 Asset Store 素材和语音模型按上面的步骤取得。Matcha 中文语音合成模型使用 Baker 数据集训练，上游标注该数据集限非商业使用。 [Sherpa-ONNX 语音合成模型](https://github.com/k2-fsa/sherpa-onnx/releases/tag/tts-models)
+Third-party components retain their own terms. Obtain SDKs, restricted assets and speech models separately as described above. The Chinese Matcha voice uses the Baker dataset, identified upstream as non-commercial. See [Sherpa-ONNX speech models](https://github.com/k2-fsa/sherpa-onnx/releases/tag/tts-models).
 
 </details>
 
-## 研究工具
+## Research Tools
 
-[分析工具](ResearchTools/README.md)按地标汇总停留时间、提问来源和追问提示的使用情况。可用模拟日志在本地检查统计流程。
+The [analysis tools](ResearchTools/README.md) summarize dwell time, question sources and follow-up prompt use at each landmark. Run the pipeline locally with synthetic logs.
 
 <details>
-<summary>用 Python 3 验证分析流程</summary>
+<summary>Check the pipeline with Python 3</summary>
 
-只需 Python 3，无需头显、Unity 或在线服务。在仓库根目录运行以下命令，用**模拟日志**验证分析流程。
+From the repository root, run the following commands with Python 3. The workflow uses **synthetic logs** and requires no headset, Unity installation or online service.
 
 ```sh
 cd ResearchTools
@@ -164,8 +159,8 @@ python3 -I funnel_stats.py demo-logs --include-simulated --check
 python3 -I test_funnel.py
 ```
 
-预期输出为 8 个模拟会话、14 次地标访问，另有 1 个练习会话被排除。打开 `demo-logs/_funnel/summary.md` 查看汇总。以上数量仅用于核对脚本运行结果，不代表真实参与者样本量。
+Expect 8 simulated sessions and 14 landmark visits, with one practice session excluded. See `demo-logs/_funnel/summary.md` for the report. These counts describe the test fixture and do not represent a participant sample.
 
 </details>
 
-[引用软件](CITATION.cff) · [更新日志](CHANGELOG.md) · [问题与反馈](https://github.com/sbpshsjf/CampusAR__seu/issues)
+[Cite the software](CITATION.cff) · [Changelog](CHANGELOG.md) · [Issues and feedback](https://github.com/sbpshsjf/CampusAR__seu/issues)

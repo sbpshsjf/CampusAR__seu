@@ -1,6 +1,6 @@
 # 更新日志 · Changelog
 
-[简体中文](README.md) · [English](README_EN.md)
+[简体中文](README_ZH.md) · [English](README.md)
 
 ## [v48b-preview](https://github.com/sbpshsjf/CampusAR__seu/releases/tag/v48b-preview) · 2026-12-17
 
