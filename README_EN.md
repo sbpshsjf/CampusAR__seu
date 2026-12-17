@@ -2,23 +2,40 @@
 
 # CampusAR
 
-**Supporting Situated Questions and Follow-ups in AR Campus Tours**
+**Progressive Landmark Exploration with LLM-Driven AR Guides**
 
 Southeast University · Sipailou Campus · SRTP
 
 [![Project Page](https://img.shields.io/badge/Project%20Page-155346?style=for-the-badge)](https://sbpshsjf.github.io/CampusAR__seu/?lang=en) [![3D Demo](https://img.shields.io/badge/3D%20Demo-296193?style=for-the-badge)](https://sbpshsjf.github.io/CampusAR__seu/?lang=en#model) [![Study Tools](https://img.shields.io/badge/Study%20Tools-554D89?style=for-the-badge)](ResearchTools/README.md) [![PICO APK](https://img.shields.io/badge/PICO%20APK-974B31?style=for-the-badge)](https://github.com/sbpshsjf/CampusAR__seu/releases/download/v48b-preview/CampusAR-v48b-PICO.apk)
 
-[Overview](#overview) · [Study Design](#study-design) · [Reproduce the Analysis](#reproduce-the-analysis) · [Getting Started](#getting-started) · [Citation](#citation)
+[Introduction](#introduction) · [System Overview](#system-overview) · [Progressive Exploration](#progressive-exploration) · [Getting Started](#getting-started) · [Research Tools](#research-tools)
 
 [简体中文](README.md) · English
 
 </div>
 
-## Overview
+## Introduction
 
-**How do visitors decide what to ask after a landmark narration?** CampusAR is a PICO headset system for studying exploration at four stops on Southeast University’s Sipailou campus, including the gate, the former Engineering Building, the Auditorium and Mei’an. It lets researchers compare open-ended questions with a combination of starter cards and AI-generated follow-ups.
+What might visitors want to know after hearing the story of Mei’an? CampusAR lets them explore four landmarks on Southeast University’s Sipailou campus with a PICO headset. At each stop, visitors can browse images, listen to narration and ask Dingdong, a virtual squirrel guide, about what they see.
 
-At Mei’an, visitors can ask Dingdong, the squirrel guide, a question in their own words or select a prompt about the building. The guide answers in context and may suggest a follow-up based on the exchange.
+## System Overview
+
+The Unity client uses the current landmark to select tour media and give the language model context for each question. Visitors can select a landmark manually or use automatic recognition. With retrieval-augmented generation (RAG) enabled, the model also draws on relevant passages from the landmark collection.
+
+```mermaid
+flowchart LR
+  L[Current landmark] --> M[Tour media]
+  L --> Q["Landmark Q&A"]
+  U[Voice or cards] --> Q
+  K[Optional retrieval] -.-> Q
+  Q --> G[Guide response]
+```
+
+[Full architecture diagram](docs/screenshots/architecture.png) · [Unity client](Assets/Script/Tour) · [Follow-up module](Assets/Script/Tour/Research/FollowupClient.cs)
+
+## Progressive Exploration
+
+At Mei’an, visitors can ask a question in their own words or choose a suggested question. After hearing Dingdong’s answer, they can follow a prompt, change the subject or move on to the next stop.
 
 <p align="center">
   <a href="docs/screenshots/meian-question.jpg"><img src="docs/screenshots/meian-question.jpg" alt="Starter questions at Mei’an" width="48%"></a>
@@ -26,45 +43,6 @@ At Mei’an, visitors can ask Dingdong, the squirrel guide, a question in their 
   <br>
   <em>Figure 1. PICO views at Mei’an. A visitor selects a starter question (left) and receives an answer (right).</em>
 </p>
-
-## Study Design
-
-All three conditions include landmark narration. They differ in whether visitors can ask questions and whether the guide offers prompts.
-
-| Condition | Narration | Free questions | Starter cards | AI follow-ups | Demo code |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| A · Narration | ✓ | — | — | — | `901` |
-| B · Open Q&A | ✓ | ✓ | — | — | `902` |
-| C · Prompted Q&A | ✓ | ✓ | ✓ | ✓ | `903` |
-
-**Interpreting the comparisons.** A versus B compares visits with and without open Q&A. B versus C examines the addition of both types of prompts. Because C introduces them together, this comparison cannot isolate the effect of AI-generated follow-ups.
-
-The [analysis tools](ResearchTools/README.md) track active time at each stop, distinguish questions by source and count prompts shown and accepted. A visitor who never saw a prompt should be distinguished from one who chose to skip it.
-
-## System Architecture
-
-Unity identifies the current landmark from recognition or manual selection. Spoken questions are transcribed, while cards supply text directly. With retrieval enabled, the language model uses relevant passages from the landmark collection to answer.
-
-<p align="center">
-  <a href="docs/screenshots/architecture.png"><img src="docs/screenshots/architecture.png" alt="Tour, retrieval and Q&A pipeline" width="97%"></a>
-  <br>
-  <em>Figure 2. Tour flow (blue) and question answering (orange). The project also supports local speech processing with Sherpa-ONNX.</em>
-</p>
-
-[Tour client](Assets/Script/Tour) · [Follow-up client](Assets/Script/Tour/Research/FollowupClient.cs) · [Analysis script](ResearchTools/funnel_stats.py)
-
-## Reproduce the Analysis
-
-From the repository root, run the following commands with Python 3. The workflow uses **synthetic logs** and requires no headset, Unity installation or online service.
-
-```sh
-cd ResearchTools
-python3 -I make_demo_log.py demo-logs
-python3 -I funnel_stats.py demo-logs --include-simulated --check
-python3 -I test_funnel.py
-```
-
-Expect 8 simulated sessions and 14 landmark visits, with one practice session excluded. See `demo-logs/_funnel/summary.md` for the report. These counts describe the test fixture and do not represent a participant sample.
 
 ## Getting Started
 
@@ -95,12 +73,14 @@ adb install CampusAR-v48b-PICO.apk
 
 </details>
 
-## Online services
+### Online services
 
 The preview includes an internal service address. Automatic recognition sends camera images to your vision service. Questions go to the selected backend.
 
 <details>
 <summary>Configure online services</summary>
+
+Use `901` for narration, `902` for open Q&A or `903` for Q&A with prompts.
 
 1. Copy the [DeepSeek](Setup/qa_config.deepseek.example.json) or [RAGFlow](Setup/qa_config.ragflow.example.json) example outside the repository as `qa_config.json`. Supply your own service settings. RAGFlow requires a separate deployment. Automatic recognition needs an endpoint and model that accept images.
 2. Launch the app once, push the file to the headset, then restart the app. In Unity, use **SRTP → 问答 → 服务器地址…** to locate the editor configuration.
@@ -116,7 +96,6 @@ The preview includes an internal service address. Automatic recognition sends ca
 <details>
 <summary>Build from source</summary>
 
-## Build the APK
 
 1. Install **Unity 2022.3.15f1c1** through Unity Hub with Android Build Support, SDK & NDK Tools and OpenJDK. Install Git LFS and Python 3.
 
@@ -164,45 +143,30 @@ The preview includes an internal service address. Automatic recognition sends ca
 </details>
 
 <details>
-<summary>Roadmap</summary>
-
-## Roadmap
-
-See the [changelog](CHANGELOG.md) for published work.
-
-- [ ] Remove internal defaults, review redistribution rights and test installation, narration and Q&A on a separate headset.
-- [ ] Record all four stops, including the Auditorium, from map selection to follow-up questions.
-- [x] Document the analysis workflow with synthetic sessions free of participant data.
-- [ ] Automate checks for documentation links, sample configurations and Unity references.
-
-</details>
-
-<details>
 <summary>Third-party licenses</summary>
 
 Third-party components retain their own terms. Obtain SDKs, restricted assets and speech models separately as described above. The Chinese Matcha voice uses the Baker dataset, identified upstream as non-commercial. See [Sherpa-ONNX speech models](https://github.com/k2-fsa/sherpa-onnx/releases/tag/tts-models).
 
 </details>
 
-<details>
-<summary>Repository activity</summary>
+## Research Tools
 
-[![Release](https://img.shields.io/github/v/release/sbpshsjf/CampusAR__seu?include_prereleases&sort=date)](https://github.com/sbpshsjf/CampusAR__seu/releases) [![Downloads](https://img.shields.io/github/downloads/sbpshsjf/CampusAR__seu/total)](https://github.com/sbpshsjf/CampusAR__seu/releases) [![Stars](https://img.shields.io/github/stars/sbpshsjf/CampusAR__seu)](https://github.com/sbpshsjf/CampusAR__seu/stargazers) [![Last commit](https://img.shields.io/github/last-commit/sbpshsjf/CampusAR__seu)](https://github.com/sbpshsjf/CampusAR__seu/commits/main/)
+The [analysis tools](ResearchTools/README.md) summarize dwell time, question sources and follow-up prompt use at each landmark. Run the pipeline locally with synthetic logs.
+
+<details>
+<summary>Check the pipeline with Python 3</summary>
+
+From the repository root, run the following commands with Python 3. The workflow uses **synthetic logs** and requires no headset, Unity installation or online service.
+
+```sh
+cd ResearchTools
+python3 -I make_demo_log.py demo-logs
+python3 -I funnel_stats.py demo-logs --include-simulated --check
+python3 -I test_funnel.py
+```
+
+Expect 8 simulated sessions and 14 landmark visits, with one practice session excluded. See `demo-logs/_funnel/summary.md` for the report. These counts describe the test fixture and do not represent a participant sample.
 
 </details>
 
-## Citation
-
-If you use CampusAR, please cite the [software release](CITATION.cff).
-
-```bibtex
-@software{campusar2026,
-  author  = {{CampusAR Team}},
-  title   = {{CampusAR}: An {AR} tour of Southeast University's Sipailou campus},
-  year    = {2026},
-  version = {v48b-preview},
-  url     = {https://github.com/sbpshsjf/CampusAR__seu/releases/tag/v48b-preview}
-}
-```
-
-[Changelog](CHANGELOG.md) · [Issues and feedback](https://github.com/sbpshsjf/CampusAR__seu/issues)
+[Cite the software](CITATION.cff) · [Changelog](CHANGELOG.md) · [Issues and feedback](https://github.com/sbpshsjf/CampusAR__seu/issues)
