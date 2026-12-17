@@ -1,52 +1,56 @@
 ![CampusAR · 影映东南](banner.jpg)
 
-<img src="logo.png" width="54" align="right" alt="叮东">
+<img src="logo.png" width="40" align="right" alt="叮东">
 
 **简体中文** · [English](README_EN.md) · [更新日志](CHANGELOG.md)
 
 # 东南大学四牌楼校园 AR 导览
 
-戴上 PICO 4 Ultra Enterprise，跟松鼠叮东走访四牌楼大门、大礼堂、梅庵和前工院。沿途可以听讲解、转动建筑模型，也可以对着眼前的建筑提问。
+跟着松鼠叮东走访四牌楼大门、大礼堂、梅庵和前工院。看地图找下一站，转动模型观察建筑细节，听完讲解还能接着问。
 
-[**下载 APK**](https://github.com/sbpshsjf/CampusAR__seu/releases/download/v48b-preview/CampusAR-v48b-PICO.apk) · [安装说明](https://github.com/sbpshsjf/CampusAR__seu/releases/tag/v48b-preview) · v48b 预览版 · 399 MB
+[**下载 PICO 安装包**](https://github.com/sbpshsjf/CampusAR__seu/releases/download/v48b-preview/CampusAR-v48b-PICO.apk) · [v48b 预览版](https://github.com/sbpshsjf/CampusAR__seu/releases/tag/v48b-preview) · 399 MB
 
-**第一次体验**建议断网启动，输入 `901`，手动选择地标收听讲解。联网前请先[配置自己的服务](#体验与问答配置)。
+**第一次体验**　用 PICO 4 Ultra Enterprise 断网启动，输入 `901`，选择四牌楼大门听第一段讲解。联网前请先[配置自己的服务](#体验与问答配置)。
+
+<details>
+<summary>如何安装到 PICO 头显？</summary>
+
+如果已安装旧调试版，请先备份数据再卸载。预览版无法直接覆盖旧调试版。
+
+开启头显的 USB 调试，连接已安装 ADB 的电脑，在安装包所在目录运行以下命令。
+
+```sh
+adb install CampusAR-v48b-PICO.apk
+```
+
+</details>
 
 ## 头显里的校园
 
-| 四牌楼大门 · 查看路线 | 前工院 · 探索建筑 |
-| :--- | :--- |
-| [![大门前的校园地图和游览进度](docs/screenshots/gate-route.jpg)](docs/screenshots/gate-route.jpg) | [![前工院实景中的三维建筑模型和控制面板](docs/screenshots/engineering-model.jpg)](docs/screenshots/engineering-model.jpg) |
-| 打开地图，查看已经走过的站点和下一站。 | 对照眼前的楼体，换个角度观察三维模型。 |
-
-### 在梅庵，向叮东提问
-
-听完讲解，还想知道梅庵和哪段校史有关？用手柄选中问题卡，叮东就会结合当前地点作答。
-
-| 选择感兴趣的问题 | 查看叮东的回答 |
-| :--- | :--- |
-| [![梅庵前的叮东和推荐问题卡](docs/screenshots/meian-question.jpg)](docs/screenshots/meian-question.jpg) | [![叮东在梅庵前展示回答](docs/screenshots/meian-answer.jpg)](docs/screenshots/meian-answer.jpg) |
+| 四牌楼大门 · 查看下一站 | 前工院 · 转动建筑模型 |
+| --- | --- |
+| [![四牌楼大门前的路线地图](docs/screenshots/gate-route.jpg)](docs/screenshots/gate-route.jpg) | [![前工院的三维建筑模型](docs/screenshots/engineering-model.jpg)](docs/screenshots/engineering-model.jpg) |
+| **梅庵 · 选择问题卡** | **梅庵 · 查看叮东的回答** |
+| [![梅庵前的推荐问题卡](docs/screenshots/meian-question.jpg)](docs/screenshots/meian-question.jpg) | [![叮东在梅庵的回答](docs/screenshots/meian-answer.jpg)](docs/screenshots/meian-answer.jpg) |
 
 ## 三种导览模式
 
-在开始页输入编号，选择体验方式。
+在开始页输入编号。想体验上图中的问题卡，选 `903`，再到梅庵听完讲解。
 
-| 编号 | 模式 | 体验方式 |
+| 编号 | 体验方式 | 使用条件 |
 | --- | --- | --- |
-| `901` | A · 讲解 | 手动选择地标，收听预录讲解。 |
-| `902` | B · 自由提问 | 听完讲解后，用自己的话向叮东提问。 |
-| `903` | C · 问题提示 | 保留自由提问，也可以从问题卡开始，再根据回答选择 AI 推荐的追问。 |
-
-[研究工具与日志说明](ResearchTools/README.md)
+| `901` | 手动选站，收听讲解 | 可离线 |
+| `902` | 听完讲解，自由提问 | 配置在线问答 |
+| `903` | 自由提问，或从问题卡开始，跟着提示继续追问 | 配置在线问答 |
 
 ## 体验与问答配置
 
-自动识别会把相机画面发送给视觉服务，问答会把问题发送给所选后端。
+预览版保留了实验内网配置。自动识别会把相机画面发送给视觉服务，问答会把问题发送给所选后端。
 
 <details>
 <summary>配置在线问答与识别</summary>
 
-- 演示编号见[三种导览模式](#三种导览模式)。从 `904` 开始可手动选组。部分模式的问答和自动识别需要在线服务。
+- 演示编号见[三种导览模式](#三种导览模式)。从 `904` 开始可手动选组。
 - 在工程目录之外把 [DeepSeek 示例](Setup/qa_config.deepseek.example.json) 或 [RAGFlow 示例](Setup/qa_config.ragflow.example.json) 保存为 `qa_config.json`，填写自有服务参数。开启自动图像识别时，请配置支持图像输入的兼容端点和模型。工程提供 Unity 端客户端，RAGFlow 由使用者自行部署。
 - 在 PICO 上启动应用一次后，将本地配置推到应用数据目录。退出并重新打开应用，让它重新读取配置。Unity 编辑器中可以通过 **SRTP → 问答 → 服务器地址…** 查看配置文件位置。
 
@@ -58,7 +62,9 @@
 
 </details>
 
-## 开发者资料
+## 开发与研究
+
+[导览脚本](Assets/Script/Tour) · [研究工具与日志](ResearchTools/README.md)
 
 <details>
 <summary>系统架构与工程目录</summary>
@@ -134,4 +140,9 @@ Unity 客户端根据识别结果或手动选择确定当前地标，播放对�
 
 </details>
 
+<details>
+<summary>第三方许可</summary>
+
 第三方组件适用各自的许可。仓库保留随组件提供的许可文件，SDK、受许可限制的 Asset Store 素材和语音模型按上面的步骤取得。Matcha 中文语音合成模型使用 Baker 数据集训练，上游标注该数据集限非商业使用。 [Sherpa-ONNX 语音合成模型](https://github.com/k2-fsa/sherpa-onnx/releases/tag/tts-models)
+
+</details>
