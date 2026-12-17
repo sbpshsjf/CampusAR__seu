@@ -2,7 +2,7 @@
 
 <img src="logo.png" width="40" align="right" alt="Dingdong">
 
-[简体中文](README.md) · **English** · [Changelog](CHANGELOG.md)
+[简体中文](README.md) · **English** · [**Explore the campus map ↗**](https://sbpshsjf.github.io/CampusAR__seu/?lang=en) · [Changelog](CHANGELOG.md)
 
 # CampusAR · Sipailou campus tour
 
@@ -143,5 +143,12 @@ These are proposed directions without committed dates. See the [changelog](CHANG
 <summary>Third-party licenses</summary>
 
 Third-party components retain their own terms. Obtain SDKs, restricted assets and speech models separately as described above. The Chinese Matcha voice uses the Baker dataset, identified upstream as non-commercial. See [Sherpa-ONNX speech models](https://github.com/k2-fsa/sherpa-onnx/releases/tag/tts-models).
+
+</details>
+
+<details>
+<summary>Repository activity</summary>
+
+[![Release](https://img.shields.io/github/v/release/sbpshsjf/CampusAR__seu?include_prereleases&sort=date)](https://github.com/sbpshsjf/CampusAR__seu/releases) [![Downloads](https://img.shields.io/github/downloads/sbpshsjf/CampusAR__seu/total)](https://github.com/sbpshsjf/CampusAR__seu/releases) [![Stars](https://img.shields.io/github/stars/sbpshsjf/CampusAR__seu)](https://github.com/sbpshsjf/CampusAR__seu/stargazers) [![Last commit](https://img.shields.io/github/last-commit/sbpshsjf/CampusAR__seu)](https://github.com/sbpshsjf/CampusAR__seu/commits/main/)
 
 </details>

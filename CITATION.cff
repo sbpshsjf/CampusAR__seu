@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Please cite the CampusAR software if you use it in your research."
+type: software
+title: "CampusAR: An AR tour of Southeast University’s Sipailou campus"
+authors:
+  - name: "CampusAR Team"
+repository-code: "https://github.com/sbpshsjf/CampusAR__seu"
+url: "https://sbpshsjf.github.io/CampusAR__seu/"
+version: "v48b-preview"
+date-released: 2026-12-17

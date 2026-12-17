@@ -2,7 +2,7 @@
 
 <img src="logo.png" width="40" align="right" alt="叮东">
 
-**简体中文** · [English](README_EN.md) · [更新日志](CHANGELOG.md)
+**简体中文** · [English](README_EN.md) · [**官网与互动地图 ↗**](https://sbpshsjf.github.io/CampusAR__seu/) · [更新日志](CHANGELOG.md)
 
 # 东南大学四牌楼校园 AR 导览
 
@@ -144,5 +144,12 @@ Unity 客户端根据识别结果或手动选择确定当前地标，播放对�
 <summary>第三方许可</summary>
 
 第三方组件适用各自的许可。仓库保留随组件提供的许可文件，SDK、受许可限制的 Asset Store 素材和语音模型按上面的步骤取得。Matcha 中文语音合成模型使用 Baker 数据集训练，上游标注该数据集限非商业使用。 [Sherpa-ONNX 语音合成模型](https://github.com/k2-fsa/sherpa-onnx/releases/tag/tts-models)
+
+</details>
+
+<details>
+<summary>仓库动态</summary>
+
+[![Release](https://img.shields.io/github/v/release/sbpshsjf/CampusAR__seu?include_prereleases&sort=date)](https://github.com/sbpshsjf/CampusAR__seu/releases) [![Downloads](https://img.shields.io/github/downloads/sbpshsjf/CampusAR__seu/total)](https://github.com/sbpshsjf/CampusAR__seu/releases) [![Stars](https://img.shields.io/github/stars/sbpshsjf/CampusAR__seu)](https://github.com/sbpshsjf/CampusAR__seu/stargazers) [![Last commit](https://img.shields.io/github/last-commit/sbpshsjf/CampusAR__seu)](https://github.com/sbpshsjf/CampusAR__seu/commits/main/)
 
 </details>
