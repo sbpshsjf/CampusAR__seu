@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#103d32">
+<title>影映东南 · CampusAR</title>
+<meta name="description" content="跟松鼠叮东探索东南大学四牌楼校园。查看 PICO 头显实景、四站互动地图与导览研究。">
+<meta property="og:title" content="影映东南 · CampusAR">
+<meta property="og:image" content="https://sbpshsjf.github.io/CampusAR__seu/screenshots/gate-route.jpg">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="campus.css">
+<script defer src="campus.js"></script>
+</head>
+<body id="top">
+<header><div class="wrap bar"><a class="brand" href="#top"><img src="logo.png" width="37" height="37" alt=""> CampusAR</a>
+<nav><a href="#tour" data-en="Map">校园地图</a><a href="#study" data-en="Research">研究设计</a><a href="#team" data-en="Team">项目团队</a></nav>
+<button id="lang" lang="en">English</button><a class="git" href="https://github.com/sbpshsjf/CampusAR__seu">GitHub ↗</a></div></header>
+<main>
+<section class="wrap hero">
+<div><div class="label" data-en="SOUTHEAST UNIVERSITY · SIPAILOU">东南大学　 /　 四牌楼校区</div>
+<h1 data-en="CampusAR">影映东南</h1>
+<h2 data-en="An AR walk through Sipailou">跟着叮东，走读四牌楼</h2>
+<p data-en="Follow a squirrel guide through four campus landmarks. Turn a model of the former Engineering Building, then ask about the history of Mei’an.">从校门出发，和松鼠向导一起逛四站。在前工院转动建筑模型，到梅庵问一段校史。</p>
+<div class="actions"><a class="primary" href="#tour" data-en="Explore the map ↓">探索地图 ↓</a><a class="secondary" href="#install" data-en="Get the APK">下载体验</a></div>
+</div>
+<figure><a id="full" target="_blank" rel="noopener" href="screenshots/gate-route.jpg"><img id="shot" width="780" height="450" src="screenshots/gate-route.jpg" alt="四牌楼大门"><span aria-hidden="true">↗</span></a>
+<figcaption><div aria-live="polite"><b id="count">01 / 04</b><span id="caption"></span></div><button id="prev" aria-label="上一张">←</button><button id="next" aria-label="下一张">→</button></figcaption></figure>
+</section>
+<section id="tour"><div class="wrap">
+<div class="label">01　/　SIPAILOU</div>
+<h2 data-en="Four stops on campus">四站校园地图</h2>
+<p data-en="Choose a numbered stop to see what you can do in the headset.">点击地图上的编号，看看每一站在头显里怎么玩。</p>
+<div class="tour-grid">
+<div class="map"><img src="map.png" alt="四牌楼导览路线" data-alt="Sipailou tour route">
+<button style="left:67.74%;top:93.77%">1</button><button style="left:94.25%;top:68.74%">2</button><button style="left:66.27%;top:36.41%">3</button><button style="left:5.77%;top:5.73%">4</button></div>
+<div class="stop">
+<div class="choices"><button></button><button></button><button></button><button></button></div>
+<div aria-live="polite"><h3 id="place"></h3><p id="story"></p>
+<a id="bigStop" target="_blank" rel="noopener"><img id="placeImg" alt=""></a>
+<small id="credit"></small></div></div>
+</div></div></section>
+<section class="wrap" id="study">
+<div class="label">02　/　RESEARCH</div>
+<h2 data-en="What happens after the narration?">讲解结束后，游客会继续问吗？</h2>
+<p data-en="Three tour modes let the team compare time at each stop, how questions begin and whether visitors take up a suggestion. These are study conditions.">项目通过三种导览模式，比较游客在每站的停留时间、提问方式和问题卡使用情况。下表是实验设计。</p>
+<div class="modes">
+<article><b>A　/　901</b><h3 data-en="Listen">聆听讲解</h3><p data-en="Select a landmark and listen to a recording offline.">手动选站，离线听一段预录讲解。</p></article>
+<article><b>B　/　902</b><h3 data-en="Ask freely">自由提问</h3><p data-en="After the recording, ask Dingdong an online question in your own words.">讲解后，用自己的话向叮东在线提问。</p></article>
+<article><b>C　/　903</b><h3 data-en="Try a prompt">从提示开始</h3><p data-en="Ask freely or start with a question card and choose a suggested follow-up.">保留自由提问，增加起始问题卡和 AI 推荐追问。</p></article>
+</div>
+<details><summary data-en="How the system works">系统架构</summary><p data-en="Unity plays the recording for a selected or recognized landmark. Questions from speech or cards can be answered with retrieved campus material and read aloud.">Unity 根据手动选择或识别结果播放地标讲解。系统可根据语音或问题卡检索校史资料，生成回答并朗读。</p>
+<a href="screenshots/architecture.png" target="_blank" rel="noopener"><img loading="lazy" src="screenshots/architecture.png" alt="系统架构图" data-alt="System architecture"></a></details>
+<a class="textlink" href="https://github.com/sbpshsjf/CampusAR__seu/tree/main/ResearchTools" data-en="Study tools and documentation ↗">研究工具与日志说明 ↗</a>
+</section>
+<section id="install"><div class="wrap install-grid"><div><div class="label">03　/　PICO 4 ULTRA ENTERPRISE</div>
+<h2 data-en="Try it on your headset">在头显里体验</h2>
+<a class="primary" href="https://github.com/sbpshsjf/CampusAR__seu/releases/download/v48b-preview/CampusAR-v48b-PICO.apk" data-en="Download APK · 399 MB ↓">下载 APK · 399 MB ↓</a>
+</div><div><h3 data-en="v48b preview">v48b 预览版</h3>
+<p data-en="Start offline, enter 901 and select the campus gate. Before using recognition or Q&A, replace the internal service settings. Camera images and questions go to the services you choose.">首次体验请断网，输入 901，选择四牌楼大门。启用识别或问答前，请先替换实验内网配置。相机画面和问题会发送给你选择的服务。</p>
+<p data-en="Back up data before removing a debug build. This preview cannot replace it directly. For non-commercial study and evaluation only.">旧调试版无法直接覆盖，卸载前请备份数据。仅供非商业研究与体验。</p>
+<a class="textlink" id="guide" href="https://github.com/sbpshsjf/CampusAR__seu#readme" data-en="Installation and setup ↗">安装与配置 ↗</a></div></div></section>
+<section class="wrap" id="team"><div class="label">04　/　CAMPUSAR</div><h2 data-en="Team and citation">项目团队与引用</h2>
+<p data-en="CampusAR Team · Southeast University · Student Research Training Program (SRTP)">东南大学 SRTP「影映东南」项目组</p>
+<div class="citation"><cite id="citation">CampusAR Team (2026). CampusAR: An AR tour of Southeast University’s Sipailou campus (v48b-preview) [Software]. https://github.com/sbpshsjf/CampusAR__seu/releases/tag/v48b-preview</cite><button id="copy" data-en="Copy citation">复制引用</button></div>
+</section>
+</main>
+<footer><div class="wrap bar"><a href="#top" data-en="Back to top ↑">回到顶部 ↑</a><a href="https://github.com/sbpshsjf/CampusAR__seu/issues" data-en="Feedback ↗">问题反馈 ↗</a></div></footer>
+</body></html>
