@@ -1,5 +1,9 @@
 # 影映东南 · 东南大学四牌楼校园 AR 导览
 
+[**下载 PICO APK · v48b 预览版（399 MB）**](https://github.com/sbpshsjf/CampusAR__seu/releases/download/v48b-preview/CampusAR-v48b-PICO.apk) · [安装说明与 SHA-256](https://github.com/sbpshsjf/CampusAR__seu/releases/tag/v48b-preview)
+
+> 首次体验建议断网并输入 `901`。预览包保留实验内网配置，联网前请先[配置自己的服务](#体验与问答配置)。新签名无法覆盖旧调试版，卸载前请备份实验数据。
+
 ![Unity 2022.3.15f1c1](https://img.shields.io/badge/Unity-2022.3.15f1c1-24292f?logo=unity) ![PICO 4 Ultra Enterprise](https://img.shields.io/badge/PICO-4_Ultra_Enterprise-006b62) [![Android APK 构建指南](https://img.shields.io/badge/Android-APK_Build-246b43?logo=android&logoColor=white)](#安装)
 
 戴上 PICO 4 Ultra Enterprise，跟着松鼠向导「叮东」走访四牌楼大门、大礼堂、梅庵和前工院。你可以在实景中查看路线、听地标讲解、转动建筑模型，也可以围绕眼前的建筑继续提问。
