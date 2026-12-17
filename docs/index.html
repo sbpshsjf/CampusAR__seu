@@ -9,19 +9,19 @@
 <meta property="og:title" content="影映东南 · CampusAR">
 <meta property="og:image" content="https://sbpshsjf.github.io/CampusAR__seu/screenshots/gate-route.jpg">
 <link rel="icon" href="logo.png">
-<link rel="stylesheet" href="campus.css">
-<script defer src="campus.js"></script>
+<link rel="stylesheet" href="campus.css?v=2">
+<script defer src="campus.js?v=2"></script>
 </head>
 <body id="top">
 <header><div class="wrap bar"><a class="brand" href="#top"><img src="logo.png" width="37" height="37" alt=""> CampusAR</a>
-<nav><a href="#tour" data-en="Map">校园地图</a><a href="#study" data-en="Research">研究设计</a><a href="#team" data-en="Team">项目团队</a></nav>
+<nav><a href="#tour" data-en="Map">校园地图</a><a href="#model" data-en="3D">建筑 3D</a><a href="#study" data-en="Research">研究设计</a><a href="#team" data-en="Team">项目团队</a></nav>
 <button id="lang" lang="en">English</button><a class="git" href="https://github.com/sbpshsjf/CampusAR__seu">GitHub ↗</a></div></header>
 <main>
 <section class="wrap hero">
 <div><div class="label" data-en="SOUTHEAST UNIVERSITY · SIPAILOU">东南大学　 /　 四牌楼校区</div>
 <h1 data-en="CampusAR">影映东南</h1>
 <h2 data-en="An AR walk through Sipailou">跟着叮东，走读四牌楼</h2>
-<p data-en="Follow a squirrel guide through four campus landmarks. Turn a model of the former Engineering Building, then ask about the history of Mei’an.">从校门出发，和松鼠向导一起逛四站。在前工院转动建筑模型，到梅庵问一段校史。</p>
+<p data-en="Walk with Dingdong from the campus gate to Mei’an. Compare old photos, turn a 3D model and collect four seals.">从四牌楼大门到梅庵，翻看校园旧照，转动前工院模型，收集沿途的四枚印章。</p>
 <div class="actions"><a class="primary" href="#tour" data-en="Explore the map ↓">探索地图 ↓</a><a class="secondary" href="#install" data-en="Get the APK">下载体验</a></div>
 </div>
 <figure><a id="full" target="_blank" rel="noopener" href="screenshots/gate-route.jpg"><img id="shot" width="780" height="450" src="screenshots/gate-route.jpg" alt="四牌楼大门"><span aria-hidden="true">↗</span></a>
@@ -30,18 +30,43 @@
 <section id="tour"><div class="wrap">
 <div class="label">01　/　SIPAILOU</div>
 <h2 data-en="Four stops on campus">四站校园地图</h2>
-<p data-en="Choose a numbered stop to see what you can do in the headset.">点击地图上的编号，看看每一站在头显里怎么玩。</p>
+<p data-en="Pick a stop, slide between photographs and collect all four seals for a souvenir.">点选地标，滑动对比今昔。集齐四枚印章，保存校园纪念卡。</p>
 <div class="tour-grid">
 <div class="map"><img src="map.png" alt="四牌楼导览路线" data-alt="Sipailou tour route">
+<svg viewBox="0 0 320 320" aria-hidden="true"><path id="trail" pathLength="3" d="M217 300L214 236 284 235 302 220 M302 220L284 235 278 165 225 165 212 117 M212 117L204 164 73 170 66 26 19 19"/></svg>
 <button style="left:67.74%;top:93.77%">1</button><button style="left:94.25%;top:68.74%">2</button><button style="left:66.27%;top:36.41%">3</button><button style="left:5.77%;top:5.73%">4</button></div>
 <div class="stop">
 <div class="choices"><button></button><button></button><button></button><button></button></div>
-<div aria-live="polite"><h3 id="place"></h3><p id="story"></p>
-<a id="bigStop" target="_blank" rel="noopener"><img id="placeImg" alt=""></a>
-<small id="credit"></small></div></div>
-</div></div></section>
+<div class="viewbar"><h3 id="place" aria-live="polite"></h3><button id="viewMode"></button></div>
+<div id="compare">
+<img id="present" alt=""><img id="past" alt="">
+<span id="divider" aria-hidden="true"></span>
+<input type="range" id="split" min="0" max="100" value="50" aria-label="今昔对比">
+</div>
+<a id="bigStop" hidden href="hall.jpg"><img id="placeImg" alt=""></a>
+<div id="legends"><button id="oldPhoto"></button><button id="newPhoto"></button></div>
+<small id="credit" hidden></small>
+<p id="story"></p>
+</div></div>
+<div class="passport">
+<div><b id="progress" aria-live="polite"></b><div id="stamps"></div></div>
+<div class="tools"><button id="collect" class="primary"></button><button id="forward"></button><button id="resetStamps" data-en="Reset" hidden>重置</button></div>
+</div>
+</div></section>
+<section class="wrap" id="model">
+<div class="label">02　/　1929 — TODAY</div>
+<div class="viewbar"><h2 data-en="Engineering Building in 3D">前工院 · 两代建筑</h2>
+<div class="seg"><button id="old3">1929</button><button id="new3" data-en="Today">现楼</button></div></div>
+<p data-en="Explore the original Unity models. Drag to rotate, pinch to zoom or separate the floors.">切换原楼与现楼。拖动旋转，双指缩放，或拆开楼层观察。</p>
+<div class="studio"><canvas id="building" tabindex="0" aria-label="前工院三维模型"></canvas>
+<div class="modelTools"><button id="minus">−</button><button id="plus">+</button><button id="home3" data-en="Reset">复位</button></div>
+<button id="explode" class="primary"></button><span id="modelNote" role="status"></span></div>
+</section>
+<dialog id="viewer"><div class="viewerBar"><span id="photoCaption" aria-live="polite"></span><button id="dismiss">×</button></div>
+<img id="large" alt=""><div class="viewerBar"><button id="leftPhoto">←</button><span id="photoCount"></span><button id="rightPhoto">→</button></div></dialog>
+<dialog id="souvenir"><button id="closeCard">×</button><img id="souvenirImg" alt="CampusAR"><a class="primary" download="CampusAR-Sipailou.png" id="saveCard" data-en="Save image ↓">保存纪念卡 ↓</a></dialog>
 <section class="wrap" id="study">
-<div class="label">02　/　RESEARCH</div>
+<div class="label">03　/　RESEARCH</div>
 <h2 data-en="What happens after the narration?">讲解结束后，游客会继续问吗？</h2>
 <p data-en="Three tour modes let the team compare time at each stop, how questions begin and whether visitors take up a suggestion. These are study conditions.">项目通过三种导览模式，比较游客在每站的停留时间、提问方式和问题卡使用情况。下表是实验设计。</p>
 <div class="modes">
@@ -53,14 +78,14 @@
 <a href="screenshots/architecture.png" target="_blank" rel="noopener"><img loading="lazy" src="screenshots/architecture.png" alt="系统架构图" data-alt="System architecture"></a></details>
 <a class="textlink" href="https://github.com/sbpshsjf/CampusAR__seu/tree/main/ResearchTools" data-en="Study tools and documentation ↗">研究工具与日志说明 ↗</a>
 </section>
-<section id="install"><div class="wrap install-grid"><div><div class="label">03　/　PICO 4 ULTRA ENTERPRISE</div>
+<section id="install"><div class="wrap install-grid"><div><div class="label">04　/　PICO 4 ULTRA ENTERPRISE</div>
 <h2 data-en="Try it on your headset">在头显里体验</h2>
 <a class="primary" href="https://github.com/sbpshsjf/CampusAR__seu/releases/download/v48b-preview/CampusAR-v48b-PICO.apk" data-en="Download APK · 399 MB ↓">下载 APK · 399 MB ↓</a>
 </div><div><h3 data-en="v48b preview">v48b 预览版</h3>
 <p data-en="Start offline, enter 901 and select the campus gate. Before using recognition or Q&A, replace the internal service settings. Camera images and questions go to the services you choose.">首次体验请断网，输入 901，选择四牌楼大门。启用识别或问答前，请先替换实验内网配置。相机画面和问题会发送给你选择的服务。</p>
 <p data-en="Back up data before removing a debug build. This preview cannot replace it directly. For non-commercial study and evaluation only.">旧调试版无法直接覆盖，卸载前请备份数据。仅供非商业研究与体验。</p>
 <a class="textlink" id="guide" href="https://github.com/sbpshsjf/CampusAR__seu#readme" data-en="Installation and setup ↗">安装与配置 ↗</a></div></div></section>
-<section class="wrap" id="team"><div class="label">04　/　CAMPUSAR</div><h2 data-en="Team and citation">项目团队与引用</h2>
+<section class="wrap" id="team"><div class="label">05　/　CAMPUSAR</div><h2 data-en="Team and citation">项目团队与引用</h2>
 <p data-en="CampusAR Team · Southeast University · Student Research Training Program (SRTP)">东南大学 SRTP「影映东南」项目组</p>
 <div class="citation"><cite id="citation">CampusAR Team (2026). CampusAR: An AR tour of Southeast University’s Sipailou campus (v48b-preview) [Software]. https://github.com/sbpshsjf/CampusAR__seu/releases/tag/v48b-preview</cite><button id="copy" data-en="Copy citation">复制引用</button></div>
 </section>

@@ -8,3 +8,60 @@ section{padding-block:78px}.hero,.tour-grid,.install-grid{display:grid;grid-temp
 @media(max-width:900px){.hero,.tour-grid,.install-grid{grid-template-columns:1fr;gap:32px}.hero p{max-width:100%}.map{max-width:500px;width:100%;margin:auto}section,.hero{padding-block:46px}nav{gap:15px}.bar{gap:18px}.wrap{width:min(90%,720px)}.modes{gap:20px}.stop img{aspect-ratio:1.6}}
 @media(max-width:680px){nav{display:none}.bar{height:60px;font-size:14px;gap:15px}.brand{font-size:19px}.brand img{width:30px}#lang{border:0;padding:0}.hero{padding-top:36px}.hero p,p{font-size:15px}.label{font-size:11px}.modes{grid-template-columns:1fr}.citation{align-items:start;flex-direction:column}.primary,.secondary{padding:10px 16px;font-size:14px}.map button{width:36px;height:36px;font-size:15px}.choices{gap:5px}.choices button{padding:7px 10px;font-size:13px}figcaption b{display:block}figcaption{font-size:13px}.actions{margin-top:21px}.stop h3{font-size:21px}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}}
+
+/* Gallery, campus trail and passport */
+[hidden]{display:none!important}
+.hero{position:relative;padding-block:clamp(44px,6vw,84px)}
+.hero:before{content:"";position:absolute;inset:0 calc((100% - 100vw)/2);background:radial-gradient(ellipse at 80% 30%,#e0ecdb,transparent 62%);z-index:-1}
+body{overflow-x:clip}
+#shot{aspect-ratio:1.69;background:#173c31;box-shadow:0 12px 30px #123b3019}
+#full span{backdrop-filter:blur(8px)}
+.map svg{position:absolute;inset:0;width:100%;pointer-events:none}
+#trail{stroke:#ffdd83;fill:none;stroke-linecap:round;stroke-width:3;stroke-dasharray:0 4;transition:stroke-dasharray .6s}
+.map button.visited:after{content:'✓';position:absolute;top:-6px;right:-6px;background:#125640;color:white;border-radius:50%;width:19px;font:14px/19px system-ui}
+.viewbar,.passport,.tools,#legends,.seg,.modelTools,.viewerBar,#stamps{display:flex;align-items:center;gap:14px}
+.viewbar,.passport,#legends,.viewerBar{justify-content:space-between}
+.viewbar{flex-wrap:wrap}.viewbar button,#legends button,.tools button{font-size:14px}
+#viewMode{color:#225945;border-bottom:1px solid;white-space:nowrap}
+#compare,#bigStop{display:block;margin-top:16px;border-radius:13px;overflow:hidden;position:relative;aspect-ratio:1.85;background:#193f34}
+#compare img,#placeImg{width:100%;height:100%;border-radius:0;object-fit:cover}
+#placeImg{object-fit:contain}
+#past,#divider,#split{position:absolute;inset:0}
+#past{clip-path:inset(0 calc(100% - var(--split,50%)) 0 0)}
+#divider{left:var(--split,50%);width:2px;background:white;box-shadow:0 0 6px #0004}
+#divider:after{content:"‹  ›";position:absolute;top:50%;transform:translate(-50%,-50%);background:#fffef2;border-radius:50%;width:42px;text-align:center;font:700 21px/42px system-ui;box-shadow:0 1px 9px #0003}
+#split{width:100%;height:100%;margin:0;cursor:ew-resize;opacity:0;touch-action:pan-y}
+#compare:focus-within{outline:3px solid #b97825;outline-offset:3px}
+#legends{margin-top:7px}#legends button{font-size:13px;color:#34594a;text-align:left}#newPhoto{text-align:right!important}
+.choices{margin-bottom:14px}.stop p{margin:8px 0 0}
+.passport{border-top:1px solid #abc1b6;margin-top:32px;padding-top:20px;flex-wrap:wrap}
+#stamps{gap:12px;margin-top:7px}
+#stamps img{height:65px;width:65px;transition:transform .25s}
+#stamps img:not(.ink){filter:grayscale(1);opacity:.23}
+#stamps .ink{transform:rotate(-7deg)}
+.tools{flex-wrap:wrap}.tools button:disabled{opacity:.6;cursor:default}
+#study{border-top:1px solid var(--rule)}
+.seg,.modelTools{border:1px solid #b4cabe;border-radius:32px;gap:0;background:var(--paper);padding:3px}
+.seg button,.modelTools button{padding:7px 17px;border-radius:26px;min-width:40px}
+.seg [aria-pressed=true]{background:var(--pine);color:white}
+.studio{position:relative;margin-top:28px;border-radius:20px;background:linear-gradient(165deg,#f0efe5,#dce6df);overflow:hidden}
+.studio:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#0c4d3710 1px,transparent 1px),linear-gradient(90deg,#0c4d3710 1px,transparent 1px);background-size:32px 32px;mask-image:linear-gradient(transparent,#000);pointer-events:none}
+canvas{position:relative;display:block;width:100%;height:clamp(340px,44vw,530px);touch-action:none;cursor:grab;outline-offset:-4px}
+canvas:active{cursor:grabbing}.modelTools,#explode{position:absolute;bottom:18px}.modelTools{left:18px}#explode{right:18px;font-size:14px}
+#modelNote{position:absolute;top:10px;left:18px;font-size:13px}
+dialog{border:0;padding:0}dialog::backdrop{background:#081d18de}
+body:has(dialog[open]){overflow:hidden}
+#viewer{max-width:none;max-height:none;width:100%;height:100dvh;background:#091e19;color:white}
+#viewer[open]{display:grid;grid-template-rows:auto 1fr auto}
+#large{height:100%;max-height:calc(100dvh - 144px);object-fit:contain;align-self:center;touch-action:pan-y pinch-zoom;border-radius:0}
+.viewerBar{padding:12px 4vw;font-size:15px}
+dialog button{border:1px solid #ffffff70;border-radius:50%;width:46px;height:46px;flex-shrink:0;font-size:24px}
+#souvenir{width:min(90vw,560px);border-radius:18px;text-align:center;padding:16px;background:var(--paper);color:var(--ink)}
+#souvenirImg{max-height:70dvh;object-fit:contain;margin-bottom:14px}
+#closeCard{position:absolute;right:24px;top:24px;color:white;background:#10392e}
+@media(max-width:980px){nav{gap:13px}.bar{gap:14px}}
+@media(max-width:900px){.tour-grid{grid-template-columns:1fr;gap:24px}.map{max-width:380px}.passport{gap:16px}.hero{padding-block:42px}}
+@media(max-width:680px){.map{width:min(100%,310px)}#stamps img{width:54px;height:54px}.modelTools button,.seg button{padding:7px 12px}.modelTools{left:9px}#explode{right:9px;padding:10px 14px}.tools{gap:12px}.viewbar h3{font-size:18px}#compare,#bigStop{aspect-ratio:1.56}.bar{gap:12px}.map button{font-size:15px}.viewbar{gap:8px}}
+@media(prefers-reduced-motion:no-preference){.hero figure{animation:enter .5s ease-out}#stamps img.ink{animation:seal .25s ease-out}@keyframes enter{from{opacity:.3;transform:translateY(9px)}}@keyframes seal{from{transform:scale(1.3) rotate(-12deg);opacity:.4}}}
+@media(prefers-reduced-motion:reduce){#trail,#stamps img{transition:none}}
+@media(max-width:370px){.modelTools button{padding:6px 8px;min-width:34px;font-size:13px}#explode{padding:8px 10px;font-size:13px}.viewbar button{font-size:13px}.tools button{padding:7px 8px}}
