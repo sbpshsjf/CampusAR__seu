@@ -1,16 +1,76 @@
-![CampusAR · 影映东南](banner.jpg)
+<div align="center">
 
-<img src="logo.png" width="40" align="right" alt="Dingdong">
+# CampusAR
 
-[简体中文](README.md) · **English** · [**Explore the campus map ↗**](https://sbpshsjf.github.io/CampusAR__seu/?lang=en) · [Changelog](CHANGELOG.md)
+**Supporting Situated Questions and Follow-ups in AR Campus Tours**
 
-# CampusAR · Sipailou campus tour
+Southeast University · Sipailou Campus · SRTP
 
-Join Dingdong, a squirrel guide, at four stops on Southeast University’s Sipailou campus. Follow the map, explore a building in 3D and ask about the history behind it.
+[![Project Page](https://img.shields.io/badge/Project%20Page-155346?style=for-the-badge)](https://sbpshsjf.github.io/CampusAR__seu/?lang=en) [![3D Demo](https://img.shields.io/badge/3D%20Demo-296193?style=for-the-badge)](https://sbpshsjf.github.io/CampusAR__seu/?lang=en#model) [![Study Tools](https://img.shields.io/badge/Study%20Tools-554D89?style=for-the-badge)](ResearchTools/README.md) [![PICO APK](https://img.shields.io/badge/PICO%20APK-974B31?style=for-the-badge)](https://github.com/sbpshsjf/CampusAR__seu/releases/download/v48b-preview/CampusAR-v48b-PICO.apk)
 
-[**Download PICO APK**](https://github.com/sbpshsjf/CampusAR__seu/releases/download/v48b-preview/CampusAR-v48b-PICO.apk) · [v48b preview](https://github.com/sbpshsjf/CampusAR__seu/releases/tag/v48b-preview) · 399 MB
+[Overview](#overview) · [Study Design](#study-design) · [Reproduce the Analysis](#reproduce-the-analysis) · [Getting Started](#getting-started) · [Citation](#citation)
 
-**First visit** — On PICO 4 Ultra Enterprise, start offline and enter `901`. Select the campus gate to hear the first story. [Configure your own services](#online-services) before going online.
+[简体中文](README.md) · English
+
+</div>
+
+## Overview
+
+**How do visitors decide what to ask after a landmark narration?** CampusAR is a PICO headset system for studying exploration at four stops on Southeast University’s Sipailou campus, including the gate, the former Engineering Building, the Auditorium and Mei’an. It lets researchers compare open-ended questions with a combination of starter cards and AI-generated follow-ups.
+
+At Mei’an, visitors can ask Dingdong, the squirrel guide, a question in their own words or select a prompt about the building. The guide answers in context and may suggest a follow-up based on the exchange.
+
+<p align="center">
+  <a href="docs/screenshots/meian-question.jpg"><img src="docs/screenshots/meian-question.jpg" alt="Starter questions at Mei’an" width="48%"></a>
+  <a href="docs/screenshots/meian-answer.jpg"><img src="docs/screenshots/meian-answer.jpg" alt="A landmark-specific answer" width="48%"></a>
+  <br>
+  <em>Figure 1. PICO views at Mei’an. A visitor selects a starter question (left) and receives an answer (right).</em>
+</p>
+
+## Study Design
+
+All three conditions include landmark narration. They differ in whether visitors can ask questions and whether the guide offers prompts.
+
+| Condition | Narration | Free questions | Starter cards | AI follow-ups | Demo code |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| A · Narration | ✓ | — | — | — | `901` |
+| B · Open Q&A | ✓ | ✓ | — | — | `902` |
+| C · Prompted Q&A | ✓ | ✓ | ✓ | ✓ | `903` |
+
+**Interpreting the comparisons.** A versus B compares visits with and without open Q&A. B versus C examines the addition of both types of prompts. Because C introduces them together, this comparison cannot isolate the effect of AI-generated follow-ups.
+
+The [analysis tools](ResearchTools/README.md) track active time at each stop, distinguish questions by source and count prompts shown and accepted. A visitor who never saw a prompt should be distinguished from one who chose to skip it.
+
+## System Architecture
+
+Unity identifies the current landmark from recognition or manual selection. Spoken questions are transcribed, while cards supply text directly. With retrieval enabled, the language model uses relevant passages from the landmark collection to answer.
+
+<p align="center">
+  <a href="docs/screenshots/architecture.png"><img src="docs/screenshots/architecture.png" alt="Tour, retrieval and Q&A pipeline" width="97%"></a>
+  <br>
+  <em>Figure 2. Tour flow (blue) and question answering (orange). The project also supports local speech processing with Sherpa-ONNX.</em>
+</p>
+
+[Tour client](Assets/Script/Tour) · [Follow-up client](Assets/Script/Tour/Research/FollowupClient.cs) · [Analysis script](ResearchTools/funnel_stats.py)
+
+## Reproduce the Analysis
+
+From the repository root, run the following commands with Python 3. The workflow uses **synthetic logs** and requires no headset, Unity installation or online service.
+
+```sh
+cd ResearchTools
+python3 -I make_demo_log.py demo-logs
+python3 -I funnel_stats.py demo-logs --include-simulated --check
+python3 -I test_funnel.py
+```
+
+Expect 8 simulated sessions and 14 landmark visits, with one practice session excluded. See `demo-logs/_funnel/summary.md` for the report. These counts describe the test fixture and do not represent a participant sample.
+
+## Getting Started
+
+**Web demo**　Explore the [four-stop map](https://sbpshsjf.github.io/CampusAR__seu/?lang=en#tour) or compare two generations of the [Engineering Building in 3D](https://sbpshsjf.github.io/CampusAR__seu/?lang=en#model).
+
+**Headset demo**　Download the [PICO APK](https://github.com/sbpshsjf/CampusAR__seu/releases/download/v48b-preview/CampusAR-v48b-PICO.apk) ([v48b preview](https://github.com/sbpshsjf/CampusAR__seu/releases/tag/v48b-preview), 399 MB) for PICO 4 Ultra Enterprise. Start offline with `901` and choose a stop. To try Figure 1, [configure online services](#online-services), enter `903` and select Mei’an.
 
 <details>
 <summary>Install on a PICO headset</summary>
@@ -25,23 +85,15 @@ adb install CampusAR-v48b-PICO.apk
 
 </details>
 
-## Headset views
+<details>
+<summary>More headset views · Campus gate and Engineering Building</summary>
 
-| Find the next stop at the gate | Rotate the building model |
-| --- | --- |
-| [![Route map at the gate](docs/screenshots/gate-route.jpg)](docs/screenshots/gate-route.jpg) | [![Building model at the former Engineering Building](docs/screenshots/engineering-model.jpg)](docs/screenshots/engineering-model.jpg) |
-| **Choose a question at Mei’an** | **Read Dingdong’s answer** |
-| [![Question cards at Mei’an](docs/screenshots/meian-question.jpg)](docs/screenshots/meian-question.jpg) | [![Dingdong’s reply at Mei’an](docs/screenshots/meian-answer.jpg)](docs/screenshots/meian-answer.jpg) |
+<p align="center">
+  <a href="docs/screenshots/gate-route.jpg"><img src="docs/screenshots/gate-route.jpg" alt="Route map at the gate" width="48%"></a>
+  <a href="docs/screenshots/engineering-model.jpg"><img src="docs/screenshots/engineering-model.jpg" alt="Engineering Building model" width="48%"></a>
+</p>
 
-## Tour modes
-
-Enter a code on the start screen. Codes from `904` onward allow manual group selection. To try the question cards shown above, choose `903` and listen to the narration at Mei’an.
-
-| Code | Experience | Connection |
-| --- | --- | --- |
-| `901` | Select a stop and play its narration | Offline |
-| `902` | Ask a question in your own words | Online Q&A |
-| `903` | Ask freely or pick a starter question and a suggested follow-up | Online Q&A |
+</details>
 
 ## Online services
 
@@ -58,34 +110,6 @@ The preview includes an internal service address. Automatic recognition sends ca
    ```
 
 3. For Vuforia image tracking, set your own App License Key locally. Keep keys and live service settings out of commits.
-
-</details>
-
-## Development and research
-
-[Tour scripts](Assets/Script/Tour) · [Study tools and logs (Chinese)](ResearchTools/README.md)
-
-<details>
-<summary>Architecture and repository guide</summary>
-
-## Architecture
-
-![Tour, recognition, retrieval and voice interaction](docs/screenshots/architecture.png)
-
-Blue arrows follow the tour. The Unity client identifies a landmark automatically or uses the visitor’s selection, then plays a recording. Each stop can offer archival images, information cards and interactive exhibits.
-
-Orange arrows follow a question. Voice input is transcribed while cards provide text directly. With retrieval enabled, a language model uses relevant landmark material to answer. The diagram shows cloud speech services. Local Chinese speech recognition and synthesis are also available through Sherpa-ONNX.
-
-## Repository guide
-
-| Path | Contents |
-| --- | --- |
-| [Assets/Script](Assets/Script) | Tour logic, camera, recognition, Q&A and interaction |
-| [Assets/Tour](Assets/Tour) | Interface, characters and landmarks |
-| [Native](Native) | PICO and Vuforia bridges |
-| [Packages](Packages) and [ProjectSettings](ProjectSettings) | Dependencies and Unity settings |
-| [Setup](Setup) | SDK installation, asset checks and sample configurations |
-| [ResearchTools](ResearchTools) | Optional study utilities and offline analysis |
 
 </details>
 
@@ -126,15 +150,29 @@ Orange arrows follow a question. Voice input is transcribed while cards provide 
 </details>
 
 <details>
+<summary>Repository guide</summary>
+
+| Path | Contents |
+| --- | --- |
+| [Assets/Script](Assets/Script) | Tour logic, camera, recognition, Q&A and interaction |
+| [Assets/Tour](Assets/Tour) | Interface, characters and landmarks |
+| [Native](Native) | PICO and Vuforia bridges |
+| [Packages](Packages) and [ProjectSettings](ProjectSettings) | Dependencies and Unity settings |
+| [Setup](Setup) | SDK installation, asset checks and sample configurations |
+| [ResearchTools](ResearchTools) | Optional study utilities and offline analysis |
+
+</details>
+
+<details>
 <summary>Roadmap</summary>
 
 ## Roadmap
 
-These are proposed directions without committed dates. See the [changelog](CHANGELOG.md) for published work.
+See the [changelog](CHANGELOG.md) for published work.
 
 - [ ] Remove internal defaults, review redistribution rights and test installation, narration and Q&A on a separate headset.
 - [ ] Record all four stops, including the Auditorium, from map selection to follow-up questions.
-- [ ] Document the analysis workflow with synthetic sessions free of participant data.
+- [x] Document the analysis workflow with synthetic sessions free of participant data.
 - [ ] Automate checks for documentation links, sample configurations and Unity references.
 
 </details>
@@ -152,3 +190,19 @@ Third-party components retain their own terms. Obtain SDKs, restricted assets an
 [![Release](https://img.shields.io/github/v/release/sbpshsjf/CampusAR__seu?include_prereleases&sort=date)](https://github.com/sbpshsjf/CampusAR__seu/releases) [![Downloads](https://img.shields.io/github/downloads/sbpshsjf/CampusAR__seu/total)](https://github.com/sbpshsjf/CampusAR__seu/releases) [![Stars](https://img.shields.io/github/stars/sbpshsjf/CampusAR__seu)](https://github.com/sbpshsjf/CampusAR__seu/stargazers) [![Last commit](https://img.shields.io/github/last-commit/sbpshsjf/CampusAR__seu)](https://github.com/sbpshsjf/CampusAR__seu/commits/main/)
 
 </details>
+
+## Citation
+
+If you use CampusAR, please cite the [software release](CITATION.cff).
+
+```bibtex
+@software{campusar2026,
+  author  = {{CampusAR Team}},
+  title   = {{CampusAR}: An {AR} tour of Southeast University's Sipailou campus},
+  year    = {2026},
+  version = {v48b-preview},
+  url     = {https://github.com/sbpshsjf/CampusAR__seu/releases/tag/v48b-preview}
+}
+```
+
+[Changelog](CHANGELOG.md) · [Issues and feedback](https://github.com/sbpshsjf/CampusAR__seu/issues)
