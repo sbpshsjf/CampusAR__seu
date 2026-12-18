@@ -8,7 +8,7 @@
 
 [![Project Page](https://img.shields.io/badge/Project%20Page-16466E?style=for-the-badge)](https://sbpshsjf.github.io/CampusAR__seu/?lang=en) [![3D Demo](https://img.shields.io/badge/3D%20Demo-296193?style=for-the-badge)](https://sbpshsjf.github.io/CampusAR__seu/?lang=en#model) [![PICO APK](https://img.shields.io/badge/PICO%20APK-B34D16?style=for-the-badge)](https://github.com/sbpshsjf/CampusAR__seu/releases/download/v48b-preview/CampusAR-v48b-PICO.apk) [![Study Tools](https://img.shields.io/badge/Study%20Tools-16466E?style=for-the-badge)](ResearchTools/README.md)
 
-[📖 Introduction](#introduction) · [⚙️ System Overview](#system-overview) · [🎮 System in Action](#system-in-action) · [🚀 Getting Started](#getting-started)
+[📖 Introduction](#introduction) · [⚙️ System Overview](#system-overview) · [🎮 Progressive Exploration](#progressive-exploration) · [🚀 Getting Started](#getting-started)
 
 English · [简体中文](README_ZH.md)
 
@@ -16,46 +16,45 @@ English · [简体中文](README_ZH.md)
 
 ## Introduction
 
-Pre-recorded tours introduce the history of a place but leave little room for questions that arise on site. **CampusAR** is an augmented reality tour system for PICO headsets. It combines landmark recognition, multimedia exhibits and an LLM-driven virtual guide named Dingdong so visitors can move from listening to asking their own questions.
+**CampusAR lets visitors ask questions about the landmark in front of them.** On Southeast University’s Sipailou campus, visitors use a PICO headset to explore 3D models and follow up on narrated tours with Dingdong, an LLM-driven virtual guide.
 
 <p align="center">
-  <a href="docs/screenshots/guide-side.jpg"><img src="docs/screenshots/guide-side.jpg" alt="Side view of the headset and controllers" width="48%"></a>
-  <a href="docs/screenshots/guide-front.jpg"><img src="docs/screenshots/guide-front.jpg" alt="Front view of the headset on campus" width="48%"></a>
-  <br>
-  <em>On campus at Sipailou with a headset and two handheld controllers.</em>
+  <a href="docs/screenshots/campusar-teaser.jpg"><img src="docs/screenshots/campusar-teaser.jpg" width="100%" alt="Visitor wearing a PICO headset alongside two example headset views"></a><br>
+  <strong>Figure 1.</strong> <em>On-site use alongside two headset views, a 3D model at the Engineering Building and a conversation at Mei’an.</em>
 </p>
 
 ## System Overview
 
-The current landmark determines which media the Unity client displays and provides context for dialogue. Visitors can speak or select a question card. With retrieval-augmented generation (RAG) enabled, the guide draws on landmark records and recent dialogue at that stop to answer.
+Unity loads media for the recognized or manually selected landmark. When visitors speak or select a question card, the guide uses the current landmark and recent dialogue as context. With retrieval-augmented generation (RAG) enabled, it also draws on relevant landmark records.
 
 <p align="center">
-  <a href="docs/screenshots/architecture.png"><img src="docs/screenshots/architecture.png" width="100%" alt="Landmark recognition, guide interaction, retrieval and speech services"></a>
-  <br>
-  <em>Figure 1. Blue traces the tour on the headset. Orange follows a question from input to spoken response.</em>
+  <a href="docs/screenshots/architecture.png"><img src="docs/screenshots/architecture.png" width="100%" alt="Unity tour client, landmark retrieval and speech services"></a><br>
+  <strong>Figure 2.</strong> <em>The tour flow appears in blue and the path from question to spoken answer in orange.</em>
 </p>
 
-## System in Action
+[Full-resolution diagram](docs/screenshots/architecture.png)
 
-Visitors can check the route at the campus gate and inspect a 3D model at the Engineering Building. At Mei’an, they can choose a question, hear the guide’s response and decide whether to ask a follow-up or move on.
+## Progressive Exploration
 
-<table>
-  <tr>
-    <td align="center" width="50%"><a href="docs/screenshots/gate-route.jpg"><img src="docs/screenshots/gate-route.jpg" alt="Route at the campus gate" width="100%"></a><br><sub><b>(a)</b> Route at the campus gate</sub></td>
-    <td align="center" width="50%"><a href="docs/screenshots/engineering-model.jpg"><img src="docs/screenshots/engineering-model.jpg" alt="Engineering Building in 3D" width="100%"></a><br><sub><b>(b)</b> Engineering Building in 3D</sub></td>
-  </tr>
-  <tr>
-    <td align="center" width="50%"><a href="docs/screenshots/meian-question.jpg"><img src="docs/screenshots/meian-question.jpg" alt="Question cards at Mei’an" width="100%"></a><br><sub><b>(c)</b> Question cards at Mei’an</sub></td>
-    <td align="center" width="50%"><a href="docs/screenshots/meian-answer.jpg"><img src="docs/screenshots/meian-answer.jpg" alt="Dingdong’s response" width="100%"></a><br><sub><b>(d)</b> Dingdong’s response</sub></td>
-  </tr>
-</table>
-<p align="center"><em>Figure 2. In-headset views on PICO. Select any panel for the full image.</em></p>
+Visitors can check the route at the gate, inspect a building model or start a conversation at Mei’an. After each answer, they can ask a follow-up or continue to the next stop.
+
+<p align="center">
+  <a href="docs/screenshots/campusar-interactions.jpg"><img src="docs/screenshots/campusar-interactions.jpg" width="100%" alt="Route map, 3D model and two independent dialogue examples with enlarged text below"></a><br>
+  <strong>Figure 3.</strong> <em>Two separate examples at Mei’an. Panel (c) asks about the Mei’an school of guqin music. Panel (d) answers a different question about the building’s history.</em>
+</p>
+
+<details>
+<summary>Original screenshots and headset photos</summary>
+
+[Route](docs/screenshots/gate-route.jpg) · [Model](docs/screenshots/engineering-model.jpg) · [Question](docs/screenshots/meian-question.jpg) · [Answer](docs/screenshots/meian-answer.jpg) · [Side view](docs/screenshots/guide-side.jpg) · [Front view](docs/screenshots/guide-front.jpg)
+
+</details>
 
 ## Getting Started
 
 **Web demo**　Explore the [four-stop map](https://sbpshsjf.github.io/CampusAR__seu/?lang=en#tour) or compare two generations of the [Engineering Building in 3D](https://sbpshsjf.github.io/CampusAR__seu/?lang=en#model).
 
-**Headset demo**　Download the [PICO APK](https://github.com/sbpshsjf/CampusAR__seu/releases/download/v48b-preview/CampusAR-v48b-PICO.apk) ([v48b preview](https://github.com/sbpshsjf/CampusAR__seu/releases/tag/v48b-preview), 399 MB) for PICO 4 Ultra Enterprise. Start offline with `901` and choose a stop. To try Figure 2, configure online services below, enter `903` and select Mei’an.
+**Headset demo**　Download the [PICO APK](https://github.com/sbpshsjf/CampusAR__seu/releases/download/v48b-preview/CampusAR-v48b-PICO.apk) ([v48b preview](https://github.com/sbpshsjf/CampusAR__seu/releases/tag/v48b-preview), 399 MB) for PICO 4 Ultra Enterprise. Start offline with `901` and choose a stop. To try the Q&A in Figure 3, configure online services below, enter `903` and select Mei’an.
 
 The preview includes an internal service address. Automatic recognition sends camera images to your vision service. Questions go to the selected backend.
 

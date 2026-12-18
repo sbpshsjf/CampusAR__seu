@@ -8,7 +8,7 @@
 
 [![Project Page](https://img.shields.io/badge/Project%20Page-16466E?style=for-the-badge)](https://sbpshsjf.github.io/CampusAR__seu/) [![3D Demo](https://img.shields.io/badge/3D%20Demo-296193?style=for-the-badge)](https://sbpshsjf.github.io/CampusAR__seu/#model) [![PICO APK](https://img.shields.io/badge/PICO%20APK-B34D16?style=for-the-badge)](https://github.com/sbpshsjf/CampusAR__seu/releases/download/v48b-preview/CampusAR-v48b-PICO.apk) [![Study Tools](https://img.shields.io/badge/Study%20Tools-16466E?style=for-the-badge)](ResearchTools/README.md)
 
-[📖 项目简介](#项目简介) · [⚙️ 系统架构](#系统架构) · [🎮 实机演示](#实机演示) · [🚀 快速开始](#快速开始)
+[📖 项目简介](#项目简介) · [⚙️ 系统架构](#系统架构) · [🎮 渐进式探索](#渐进式探索) · [🚀 快速开始](#快速开始)
 
 [English](README.md) · 简体中文
 
@@ -16,46 +16,45 @@
 
 ## 项目简介
 
-预录讲解能介绍一座建筑的历史，却很难回应游客在现场产生的问题。**CampusAR** 是一套面向 PICO 头显的增强现实校园导览系统。它将地标识别、多媒体展示和大语言模型驱动的虚拟向导「叮东」结合起来，支持游客从听取讲解逐步转向自主提问。
+**CampusAR 让游客围绕眼前的地标自主提问。** 在东南大学四牌楼校区，游客戴上 PICO 头显，可以从地标讲解转向三维模型探索，也可以向大语言模型驱动的松鼠向导「叮东」追问感兴趣的细节。
 
 <p align="center">
-  <a href="docs/screenshots/guide-side.jpg"><img src="docs/screenshots/guide-side.jpg" alt="佩戴头显并操作手柄" width="48%"></a>
-  <a href="docs/screenshots/guide-front.jpg"><img src="docs/screenshots/guide-front.jpg" alt="校园中的头显佩戴正面视图" width="48%"></a>
-  <br>
-  <em>四牌楼校区现场演示 · 头显与双手柄</em>
+  <a href="docs/screenshots/campusar-teaser.jpg"><img src="docs/screenshots/campusar-teaser.jpg" width="100%" alt="左侧为头显与手柄，右侧为前工院模型和梅庵问答"></a><br>
+  <strong>图 1.</strong> <em>校园实景与两处地标的头显视野。右上为前工院模型，右下为梅庵问答。</em>
 </p>
 
 ## 系统架构
 
-当前地标决定 Unity 客户端展示哪些内容，也为对话提供上下文。游客可以直接说出问题或选择问题卡。启用检索增强生成（RAG）后，向导会参考地标资料和本站的对话记录作答。
+Unity 根据识别结果或手动选择加载地标内容。游客说出问题或点选问题卡后，系统将当前地标和本站对话作为上下文。启用检索增强生成（RAG）时，模型还会参考相关地标资料。
 
 <p align="center">
-  <a href="docs/screenshots/architecture.png"><img src="docs/screenshots/architecture.png" width="100%" alt="地标识别、导览交互、知识检索与语音服务"></a>
-  <br>
-  <em>图 1　蓝色标出头显端的导览流程，橙色标出问题从输入到语音回答的路径。</em>
+  <a href="docs/screenshots/architecture.png"><img src="docs/screenshots/architecture.png" width="100%" alt="地标识别、导览、知识检索与语音服务的完整架构"></a><br>
+  <strong>图 2.</strong> <em>蓝色表示导览流程，橙色表示从提问到语音回答的路径。</em>
 </p>
 
-## 实机演示
+[查看原尺寸架构图](docs/screenshots/architecture.png)
 
-从四牌楼大门的路线图到前工院的建筑模型，游客可以按自己的节奏浏览。到了梅庵，游客可以选一个感兴趣的问题，听完回答后继续追问或前往下一站。
+## 渐进式探索
 
-<table>
-  <tr>
-    <td align="center" width="50%"><a href="docs/screenshots/gate-route.jpg"><img src="docs/screenshots/gate-route.jpg" alt="大门路线导航" width="100%"></a><br><sub><b>(a)</b> 大门路线导航</sub></td>
-    <td align="center" width="50%"><a href="docs/screenshots/engineering-model.jpg"><img src="docs/screenshots/engineering-model.jpg" alt="前工院三维模型" width="100%"></a><br><sub><b>(b)</b> 前工院三维模型</sub></td>
-  </tr>
-  <tr>
-    <td align="center" width="50%"><a href="docs/screenshots/meian-question.jpg"><img src="docs/screenshots/meian-question.jpg" alt="梅庵问题卡" width="100%"></a><br><sub><b>(c)</b> 梅庵问题卡</sub></td>
-    <td align="center" width="50%"><a href="docs/screenshots/meian-answer.jpg"><img src="docs/screenshots/meian-answer.jpg" alt="叮东的回答" width="100%"></a><br><sub><b>(d)</b> 叮东的回答</sub></td>
-  </tr>
-</table>
-<p align="center"><em>图 2　PICO 头显实机画面。点击各图可查看原图。</em></p>
+游客可以在大门查看路线，在前工院查看建筑模型，或在梅庵从推荐问题开始对话。每次回答后，游客都可以继续追问或前往下一站。
+
+<p align="center">
+  <a href="docs/screenshots/campusar-interactions.jpg"><img src="docs/screenshots/campusar-interactions.jpg" width="100%" alt="大门路线、前工院模型、梅庵问题卡与向导回答，底部放大两处文字"></a><br>
+  <strong>图 3.</strong> <em>梅庵的两个独立示例。左下问题卡询问梅庵琴派，右下回答介绍建筑的历史意义。</em>
+</p>
+
+<details>
+<summary>查看实机原图与正面佩戴照</summary>
+
+[路线](docs/screenshots/gate-route.jpg) · [模型](docs/screenshots/engineering-model.jpg) · [问题卡](docs/screenshots/meian-question.jpg) · [回答](docs/screenshots/meian-answer.jpg) · [侧面照](docs/screenshots/guide-side.jpg) · [正面照](docs/screenshots/guide-front.jpg)
+
+</details>
 
 ## 快速开始
 
 **网页体验**　打开[四站互动地图](https://sbpshsjf.github.io/CampusAR__seu/#tour)对比地标今昔，或在[前工院模型](https://sbpshsjf.github.io/CampusAR__seu/#model)中切换原楼与现楼。
 
-**头显体验**　下载[PICO APK](https://github.com/sbpshsjf/CampusAR__seu/releases/download/v48b-preview/CampusAR-v48b-PICO.apk)（[v48b 预览版](https://github.com/sbpshsjf/CampusAR__seu/releases/tag/v48b-preview)，399 MB）。首次使用 PICO 4 Ultra Enterprise 时，建议断网启动，输入 `901` 手动选站。体验图 2 的交互前，请先配置下方在线服务，再输入 `903` 并选择梅庵。
+**头显体验**　下载[PICO APK](https://github.com/sbpshsjf/CampusAR__seu/releases/download/v48b-preview/CampusAR-v48b-PICO.apk)（[v48b 预览版](https://github.com/sbpshsjf/CampusAR__seu/releases/tag/v48b-preview)，399 MB）。首次使用 PICO 4 Ultra Enterprise 时，建议断网启动，输入 `901` 手动选站。体验图 3 中的问答前，请先配置下方在线服务，再输入 `903` 并选择梅庵。
 
 预览版保留了实验内网配置。自动识别会把相机画面发送给视觉服务，问答会把问题发送给所选后端。
 
