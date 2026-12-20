@@ -19,7 +19,7 @@ English · [简体中文](README_ZH.md)
 **CampusAR lets visitors ask questions about the landmark in front of them.** On Southeast University’s Sipailou campus, visitors use a PICO headset to explore 3D models and follow up on narrated tours with Dingdong, an LLM-driven virtual guide.
 
 <p align="center">
-  <a href="docs/screenshots/campusar-teaser.jpg"><img src="docs/screenshots/campusar-teaser.jpg" width="100%" alt="Visitor wearing a PICO headset alongside two example headset views"></a><br>
+  <a href="docs/screenshots/campusar-teaser.png"><img src="docs/screenshots/campusar-teaser.png" width="100%" alt="Visitor wearing a PICO headset alongside two example headset views"></a><br>
   <strong>Figure 1.</strong> <em>On-site use alongside two headset views, a 3D model at the Engineering Building and a conversation at Mei’an.</em>
 </p>
 
@@ -39,7 +39,7 @@ Unity loads media for the recognized or manually selected landmark. When visitor
 Visitors can check the route at the gate, inspect a building model or start a conversation at Mei’an. After each answer, they can ask a follow-up or continue to the next stop.
 
 <p align="center">
-  <a href="docs/screenshots/campusar-interactions.jpg"><img src="docs/screenshots/campusar-interactions.jpg" width="100%" alt="Route map, 3D model and two independent dialogue examples with enlarged text below"></a><br>
+  <a href="docs/screenshots/campusar-interactions.png"><img src="docs/screenshots/campusar-interactions.png" width="100%" alt="Route map, 3D model and two independent dialogue examples"></a><br>
   <strong>Figure 3.</strong> <em>Two separate examples at Mei’an. Panel (c) asks about the Mei’an school of guqin music. Panel (d) answers a different question about the building’s history.</em>
 </p>
 

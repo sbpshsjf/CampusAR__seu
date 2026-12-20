@@ -19,7 +19,7 @@
 **CampusAR 让游客围绕眼前的地标自主提问。** 在东南大学四牌楼校区，游客戴上 PICO 头显，可以从地标讲解转向三维模型探索，也可以向大语言模型驱动的松鼠向导「叮东」追问感兴趣的细节。
 
 <p align="center">
-  <a href="docs/screenshots/campusar-teaser.jpg"><img src="docs/screenshots/campusar-teaser.jpg" width="100%" alt="左侧为头显与手柄，右侧为前工院模型和梅庵问答"></a><br>
+  <a href="docs/screenshots/campusar-teaser.png"><img src="docs/screenshots/campusar-teaser.png" width="100%" alt="左侧为头显与手柄，右侧为前工院模型和梅庵问答"></a><br>
   <strong>图 1.</strong> <em>校园实景与两处地标的头显视野。右上为前工院模型，右下为梅庵问答。</em>
 </p>
 
@@ -39,7 +39,7 @@ Unity 根据识别结果或手动选择加载地标内容。游客说出问题�
 游客可以在大门查看路线，在前工院查看建筑模型，或在梅庵从推荐问题开始对话。每次回答后，游客都可以继续追问或前往下一站。
 
 <p align="center">
-  <a href="docs/screenshots/campusar-interactions.jpg"><img src="docs/screenshots/campusar-interactions.jpg" width="100%" alt="大门路线、前工院模型、梅庵问题卡与向导回答，底部放大两处文字"></a><br>
+  <a href="docs/screenshots/campusar-interactions.png"><img src="docs/screenshots/campusar-interactions.png" width="100%" alt="大门路线、前工院模型、梅庵问题卡与向导回答"></a><br>
   <strong>图 3.</strong> <em>梅庵的两个独立示例。左下问题卡询问梅庵琴派，右下回答介绍建筑的历史意义。</em>
 </p>
 
