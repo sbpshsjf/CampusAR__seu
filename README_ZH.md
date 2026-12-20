@@ -10,7 +10,7 @@
 
 [📖 项目简介](#项目简介) · [⚙️ 系统架构](#系统架构) · [🎮 渐进式探索](#渐进式探索) · [🚀 快速开始](#快速开始)
 
-[English](README.md) · 简体中文
+[English](README.md) · 简体中文 · [![原创代码 MIT](https://img.shields.io/badge/original%20code-MIT-16466E?style=flat-square)](LICENSE)
 
 </div>
 
@@ -134,13 +134,6 @@ adb install CampusAR-v48b-PICO.apk
 
 </details>
 
-<details>
-<summary>第三方许可</summary>
-
-第三方组件适用各自的许可。仓库保留随组件提供的许可文件，SDK、受许可限制的 Asset Store 素材和语音模型按上面的步骤取得。Matcha 中文语音合成模型使用 Baker 数据集训练，上游标注该数据集限非商业使用。 [Sherpa-ONNX 语音合成模型](https://github.com/k2-fsa/sherpa-onnx/releases/tag/tts-models)
-
-</details>
-
 ## 研究工具
 
 [分析工具](ResearchTools/README.md)按地标汇总停留时间、提问来源和追问提示的使用情况。可用模拟日志在本地检查统计流程。
@@ -160,5 +153,9 @@ python3 -I test_funnel.py
 预期输出为 8 个模拟会话、14 次地标访问，另有 1 个练习会话被排除。打开 `demo-logs/_funnel/summary.md` 查看汇总。以上数量仅用于核对脚本运行结果，不代表真实参与者样本量。
 
 </details>
+
+## 许可
+
+[MIT 许可证](LICENSE) 仅适用于 CampusAR 原创源代码。素材、论文和实验数据的权利由各权利人保留。详见[授权范围与第三方许可](THIRD_PARTY_NOTICES.md)。
 
 [引用软件](CITATION.cff) · [更新日志](CHANGELOG.md) · [问题与反馈](https://github.com/sbpshsjf/CampusAR__seu/issues)

@@ -10,7 +10,7 @@
 
 [📖 Introduction](#introduction) · [⚙️ System Overview](#system-overview) · [🎮 Progressive Exploration](#progressive-exploration) · [🚀 Getting Started](#getting-started)
 
-English · [简体中文](README_ZH.md)
+English · [简体中文](README_ZH.md) · [![MIT for original code](https://img.shields.io/badge/original%20code-MIT-16466E?style=flat-square)](LICENSE)
 
 </div>
 
@@ -135,13 +135,6 @@ Use `901` for narration, `902` for open Q&A or `903` for Q&A with prompts.
 
 </details>
 
-<details>
-<summary>Third-party licenses</summary>
-
-Third-party components retain their own terms. Obtain SDKs, restricted assets and speech models separately as described above. The Chinese Matcha voice uses the Baker dataset, identified upstream as non-commercial. See [Sherpa-ONNX speech models](https://github.com/k2-fsa/sherpa-onnx/releases/tag/tts-models).
-
-</details>
-
 ## Research Tools
 
 The [analysis tools](ResearchTools/README.md) summarize dwell time, question sources and follow-up prompt use at each landmark. Run the pipeline locally with synthetic logs.
@@ -161,5 +154,9 @@ python3 -I test_funnel.py
 Expect 8 simulated sessions and 14 landmark visits, with one practice session excluded. See `demo-logs/_funnel/summary.md` for the report. These counts describe the test fixture and do not represent a participant sample.
 
 </details>
+
+## License
+
+The [MIT License](LICENSE) applies only to original CampusAR source code. Rights to assets, papers and experimental data remain with their respective holders. See [scope and third-party notices](THIRD_PARTY_NOTICES.md).
 
 [Cite the software](CITATION.cff) · [Changelog](CHANGELOG.md) · [Issues and feedback](https://github.com/sbpshsjf/CampusAR__seu/issues)
