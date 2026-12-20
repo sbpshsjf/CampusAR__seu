@@ -2,25 +2,25 @@
 
 # CampusAR
 
-**Progressive Landmark Exploration with LLM-Driven AR Guides**
+**基于大语言模型的增强现实校园导览与渐进式地标探索**
 
 影映东南 · 东南大学四牌楼校区
 
 [![Project Page](https://img.shields.io/badge/Project%20Page-16466E?style=for-the-badge)](https://sbpshsjf.github.io/CampusAR__seu/) [![3D Demo](https://img.shields.io/badge/3D%20Demo-296193?style=for-the-badge)](https://sbpshsjf.github.io/CampusAR__seu/#model) [![PICO APK](https://img.shields.io/badge/PICO%20APK-B34D16?style=for-the-badge)](https://github.com/sbpshsjf/CampusAR__seu/releases/download/v48b-preview/CampusAR-v48b-PICO.apk) [![Study Tools](https://img.shields.io/badge/Study%20Tools-16466E?style=for-the-badge)](ResearchTools/README.md)
 
-[📖 项目简介](#项目简介) · [⚙️ 系统架构](#系统架构) · [🎮 渐进式探索](#渐进式探索) · [🚀 快速开始](#快速开始)
+[简介](#项目简介) · [系统架构](#系统架构) · [交互示例](#渐进式探索) · [快速开始](#快速开始) · [研究工具](#研究工具)
 
-[English](README.md) · 简体中文 · [![原创代码 MIT](https://img.shields.io/badge/original%20code-MIT-16466E?style=flat-square)](LICENSE)
+[English](README.md) · 简体中文
 
 </div>
 
 ## 项目简介
 
-**CampusAR 让游客围绕眼前的地标自主提问。** 在东南大学四牌楼校区，游客戴上 PICO 头显，可以从地标讲解转向三维模型探索，也可以向大语言模型驱动的松鼠向导「叮东」追问感兴趣的细节。
+**CampusAR 将地标讲解与游客自主提问结合起来。** 在每一站，当前地标既决定头显中呈现的增强现实内容，也为虚拟向导「叮东」回答问题提供上下文。
 
 <p align="center">
   <a href="docs/screenshots/campusar-teaser.png"><img src="docs/screenshots/campusar-teaser.png" width="100%" alt="左侧为头显与手柄，右侧为前工院模型和梅庵问答"></a><br>
-  <strong>图 1.</strong> <em>校园实景与两处地标的头显视野。右上为前工院模型，右下为梅庵问答。</em>
+  <strong>图 1.</strong> <em>四牌楼校区现场演示（a）、前工院模型（b）与梅庵问答（c）。</em>
 </p>
 
 ## 系统架构
@@ -29,18 +29,18 @@ Unity 根据识别结果或手动选择加载地标内容。游客说出问题�
 
 <p align="center">
   <a href="docs/screenshots/architecture.png"><img src="docs/screenshots/architecture.png" width="100%" alt="地标识别、导览、知识检索与语音服务的完整架构"></a><br>
-  <strong>图 2.</strong> <em>蓝色表示导览流程，橙色表示从提问到语音回答的路径。</em>
+  <strong>图 2.</strong> <em>头显端导览流程（蓝色）与语音问答路径（橙色）。</em>
 </p>
 
 [查看原尺寸架构图](docs/screenshots/architecture.png)
 
 ## 渐进式探索
 
-游客可以在大门查看路线，在前工院查看建筑模型，或在梅庵从推荐问题开始对话。每次回答后，游客都可以继续追问或前往下一站。
+以梅庵为例，游客可以从古琴文化相关的问题卡开始对话，听完回答后自主追问，或返回导览继续参观。
 
 <p align="center">
   <a href="docs/screenshots/campusar-interactions.png"><img src="docs/screenshots/campusar-interactions.png" width="100%" alt="大门路线、前工院模型、梅庵问题卡与向导回答"></a><br>
-  <strong>图 3.</strong> <em>梅庵的两个独立示例。左下问题卡询问梅庵琴派，右下回答介绍建筑的历史意义。</em>
+  <strong>图 3.</strong> <em>路线导航（a）与模型浏览（b）。梅庵的两个独立示例分别展示琴派问题卡（c）和建筑历史回答（d）。</em>
 </p>
 
 <details>
@@ -56,7 +56,7 @@ Unity 根据识别结果或手动选择加载地标内容。游客说出问题�
 
 **头显体验**　下载[PICO APK](https://github.com/sbpshsjf/CampusAR__seu/releases/download/v48b-preview/CampusAR-v48b-PICO.apk)（[v48b 预览版](https://github.com/sbpshsjf/CampusAR__seu/releases/tag/v48b-preview)，399 MB）。首次使用 PICO 4 Ultra Enterprise 时，建议断网启动，输入 `901` 手动选站。体验图 3 中的问答前，请先配置下方在线服务，再输入 `903` 并选择梅庵。
 
-预览版保留了实验内网配置。自动识别会把相机画面发送给视觉服务，问答会把问题发送给所选后端。
+预览版默认使用内网地址。联网前请先配置自己的服务。自动识别会把相机画面发送给视觉服务，问答会把问题发送给所选后端。
 
 <details>
 <summary>如何安装到 PICO 头显？</summary>
@@ -155,6 +155,8 @@ python3 -I test_funnel.py
 </details>
 
 ## 许可
+
+[![原创代码 MIT](https://img.shields.io/badge/original%20code-MIT-16466E?style=flat-square)](LICENSE)
 
 [MIT 许可证](LICENSE) 仅适用于 CampusAR 原创源代码。素材、论文和实验数据的权利由各权利人保留。详见[授权范围与第三方许可](THIRD_PARTY_NOTICES.md)。
 

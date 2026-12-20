@@ -2,25 +2,25 @@
 
 # CampusAR
 
-**Progressive Landmark Exploration with LLM-Driven AR Guides**
+**Progressive Landmark Exploration with an LLM-Driven AR Guide**
 
 影映东南 · Southeast University, Sipailou Campus
 
 [![Project Page](https://img.shields.io/badge/Project%20Page-16466E?style=for-the-badge)](https://sbpshsjf.github.io/CampusAR__seu/?lang=en) [![3D Demo](https://img.shields.io/badge/3D%20Demo-296193?style=for-the-badge)](https://sbpshsjf.github.io/CampusAR__seu/?lang=en#model) [![PICO APK](https://img.shields.io/badge/PICO%20APK-B34D16?style=for-the-badge)](https://github.com/sbpshsjf/CampusAR__seu/releases/download/v48b-preview/CampusAR-v48b-PICO.apk) [![Study Tools](https://img.shields.io/badge/Study%20Tools-16466E?style=for-the-badge)](ResearchTools/README.md)
 
-[📖 Introduction](#introduction) · [⚙️ System Overview](#system-overview) · [🎮 Progressive Exploration](#progressive-exploration) · [🚀 Getting Started](#getting-started)
+[Introduction](#introduction) · [System](#system-overview) · [Interaction](#progressive-exploration) · [Setup](#getting-started) · [Tools](#research-tools)
 
-English · [简体中文](README_ZH.md) · [![MIT for original code](https://img.shields.io/badge/original%20code-MIT-16466E?style=flat-square)](LICENSE)
+English · [简体中文](README_ZH.md)
 
 </div>
 
 ## Introduction
 
-**CampusAR lets visitors ask questions about the landmark in front of them.** On Southeast University’s Sipailou campus, visitors use a PICO headset to explore 3D models and follow up on narrated tours with Dingdong, an LLM-driven virtual guide.
+**CampusAR connects landmark narration with visitor-led inquiry.** At each stop, the same landmark guides what visitors see in augmented reality and what Dingdong, the virtual guide, draws on to answer their questions.
 
 <p align="center">
   <a href="docs/screenshots/campusar-teaser.png"><img src="docs/screenshots/campusar-teaser.png" width="100%" alt="Visitor wearing a PICO headset alongside two example headset views"></a><br>
-  <strong>Figure 1.</strong> <em>On-site use alongside two headset views, a 3D model at the Engineering Building and a conversation at Mei’an.</em>
+  <strong>Figure 1.</strong> <em>On-site use (a), the Engineering Building model (b) and dialogue at Mei’an (c).</em>
 </p>
 
 ## System Overview
@@ -29,18 +29,18 @@ Unity loads media for the recognized or manually selected landmark. When visitor
 
 <p align="center">
   <a href="docs/screenshots/architecture.png"><img src="docs/screenshots/architecture.png" width="100%" alt="Unity tour client, landmark retrieval and speech services"></a><br>
-  <strong>Figure 2.</strong> <em>The tour flow appears in blue and the path from question to spoken answer in orange.</em>
+  <strong>Figure 2.</strong> <em>Tour interactions (blue) and the path from question to spoken answer (orange).</em>
 </p>
 
 [Full-resolution diagram](docs/screenshots/architecture.png)
 
 ## Progressive Exploration
 
-Visitors can check the route at the gate, inspect a building model or start a conversation at Mei’an. After each answer, they can ask a follow-up or continue to the next stop.
+At Mei’an, a visitor can start with a suggested question about guqin music, ask a follow-up in their own words or return to the tour.
 
 <p align="center">
   <a href="docs/screenshots/campusar-interactions.png"><img src="docs/screenshots/campusar-interactions.png" width="100%" alt="Route map, 3D model and two independent dialogue examples"></a><br>
-  <strong>Figure 3.</strong> <em>Two separate examples at Mei’an. Panel (c) asks about the Mei’an school of guqin music. Panel (d) answers a different question about the building’s history.</em>
+  <strong>Figure 3.</strong> <em>Navigation (a) and model inspection (b). Independent Mei’an examples show a guqin prompt (c) and a response about the building’s history (d).</em>
 </p>
 
 <details>
@@ -56,7 +56,7 @@ Visitors can check the route at the gate, inspect a building model or start a co
 
 **Headset demo**　Download the [PICO APK](https://github.com/sbpshsjf/CampusAR__seu/releases/download/v48b-preview/CampusAR-v48b-PICO.apk) ([v48b preview](https://github.com/sbpshsjf/CampusAR__seu/releases/tag/v48b-preview), 399 MB) for PICO 4 Ultra Enterprise. Start offline with `901` and choose a stop. To try the Q&A in Figure 3, configure online services below, enter `903` and select Mei’an.
 
-The preview includes an internal service address. Automatic recognition sends camera images to your vision service. Questions go to the selected backend.
+The preview uses an internal endpoint by default. Configure your own services before connecting. Automatic recognition sends camera images to your vision service. Questions go to the selected backend.
 
 <details>
 <summary>Install on a PICO headset</summary>
@@ -156,6 +156,8 @@ Expect 8 simulated sessions and 14 landmark visits, with one practice session ex
 </details>
 
 ## License
+
+[![MIT for original code](https://img.shields.io/badge/original%20code-MIT-16466E?style=flat-square)](LICENSE)
 
 The [MIT License](LICENSE) applies only to original CampusAR source code. Rights to assets, papers and experimental data remain with their respective holders. See [scope and third-party notices](THIRD_PARTY_NOTICES.md).
 
