@@ -6,7 +6,7 @@
 
 影映东南 · 东南大学四牌楼校区
 
-[![Project Page](https://img.shields.io/badge/Project%20Page-16466E?style=for-the-badge)](https://sbpshsjf.github.io/CampusAR__seu/) [![3D Demo](https://img.shields.io/badge/3D%20Demo-296193?style=for-the-badge)](https://sbpshsjf.github.io/CampusAR__seu/#model) [![PICO APK](https://img.shields.io/badge/PICO%20APK-B34D16?style=for-the-badge)](https://github.com/sbpshsjf/CampusAR__seu/releases/download/v48b-preview/CampusAR-v48b-PICO.apk) [![Study Tools](https://img.shields.io/badge/Study%20Tools-16466E?style=for-the-badge)](ResearchTools/README.md)
+[![Project Page](https://img.shields.io/badge/Project-1464EB?style=for-the-badge)](https://sbpshsjf.github.io/CampusAR__seu/) [![3D Demo](https://img.shields.io/badge/3D%20Demo-007D90?style=for-the-badge)](https://sbpshsjf.github.io/CampusAR__seu/#model) [![PICO APK](https://img.shields.io/badge/PICO%20APK-D34500?style=for-the-badge)](https://github.com/sbpshsjf/CampusAR__seu/releases/download/v48b-preview/CampusAR-v48b-PICO.apk) [![Study Tools](https://img.shields.io/badge/Tools-7C3AED?style=for-the-badge)](ResearchTools/README.md) [![原创代码 MIT](https://img.shields.io/badge/Code%20MIT-008448?style=for-the-badge)](LICENSE)
 
 [简介](#项目简介) · [系统架构](#系统架构) · [交互示例](#渐进式探索) · [快速开始](#快速开始) · [研究工具](#研究工具)
 
@@ -155,8 +155,6 @@ python3 -I test_funnel.py
 </details>
 
 ## 许可
-
-[![原创代码 MIT](https://img.shields.io/badge/original%20code-MIT-16466E?style=flat-square)](LICENSE)
 
 [MIT 许可证](LICENSE) 仅适用于 CampusAR 原创源代码。素材、论文和实验数据的权利由各权利人保留。详见[授权范围与第三方许可](THIRD_PARTY_NOTICES.md)。
 

@@ -6,7 +6,7 @@
 
 影映东南 · Southeast University, Sipailou Campus
 
-[![Project Page](https://img.shields.io/badge/Project%20Page-16466E?style=for-the-badge)](https://sbpshsjf.github.io/CampusAR__seu/?lang=en) [![3D Demo](https://img.shields.io/badge/3D%20Demo-296193?style=for-the-badge)](https://sbpshsjf.github.io/CampusAR__seu/?lang=en#model) [![PICO APK](https://img.shields.io/badge/PICO%20APK-B34D16?style=for-the-badge)](https://github.com/sbpshsjf/CampusAR__seu/releases/download/v48b-preview/CampusAR-v48b-PICO.apk) [![Study Tools](https://img.shields.io/badge/Study%20Tools-16466E?style=for-the-badge)](ResearchTools/README.md)
+[![Project Page](https://img.shields.io/badge/Project-1464EB?style=for-the-badge)](https://sbpshsjf.github.io/CampusAR__seu/?lang=en) [![3D Demo](https://img.shields.io/badge/3D%20Demo-007D90?style=for-the-badge)](https://sbpshsjf.github.io/CampusAR__seu/?lang=en#model) [![PICO APK](https://img.shields.io/badge/PICO%20APK-D34500?style=for-the-badge)](https://github.com/sbpshsjf/CampusAR__seu/releases/download/v48b-preview/CampusAR-v48b-PICO.apk) [![Study Tools](https://img.shields.io/badge/Tools-7C3AED?style=for-the-badge)](ResearchTools/README.md) [![MIT for original code](https://img.shields.io/badge/Code%20MIT-008448?style=for-the-badge)](LICENSE)
 
 [Introduction](#introduction) · [System](#system-overview) · [Interaction](#progressive-exploration) · [Setup](#getting-started) · [Tools](#research-tools)
 
@@ -156,8 +156,6 @@ Expect 8 simulated sessions and 14 landmark visits, with one practice session ex
 </details>
 
 ## License
-
-[![MIT for original code](https://img.shields.io/badge/original%20code-MIT-16466E?style=flat-square)](LICENSE)
 
 The [MIT License](LICENSE) applies only to original CampusAR source code. Rights to assets, papers and experimental data remain with their respective holders. See [scope and third-party notices](THIRD_PARTY_NOTICES.md).
 
